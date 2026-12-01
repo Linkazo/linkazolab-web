@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Linkazo Lab · Impresión 3D en Valencia</title>
+<meta name="description" content="Piezas impresas en 3D en Valencia: regalos de Navidad, articulados, antiestrés, regalos con nombre y encargos a medida. Pide por WhatsApp.">
+<meta name="theme-color" content="#0b0d14">
+<meta property="og:title" content="Linkazo Lab · Impresión 3D">
+<meta property="og:description" content="Regalos, articulados, antiestrés y piezas a medida impresas en 3D en Valencia.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/barco_1.jpg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="sr" href="#tienda">Saltar a la tienda</a>
+<div class="xmas" id="aviso" hidden></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Linkazo Lab, inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span><span class="g">LINKAZO</span> <span class="c">LAB</span></span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#tienda">Tienda</a>
+      <a href="#idea">Tu idea</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#como">Cómo comprar</a>
+      <a href="#faq">Dudas</a>
+    </nav>
+    <button class="cartbtn" id="openCart" aria-haspopup="dialog">Pedido <span class="n" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div>
+      <span class="kicker">Impresión 3D · Valencia</span>
+      <h1 class="mt12"><span class="g">Lo imaginas,</span><br><span class="c">lo imprimimos.</span></h1>
+      <p class="lead">Regalos, figuras articuladas, antiestrés y piezas a medida. Diseño propio, hecho capa a capa en Valencia y con entrega en mano o envío a casa.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#tienda">Ver la tienda</a>
+        <a class="btn sec" href="#idea">Cuéntame tu idea</a>
+      </div>
+      <div class="badges"><span>Diseños propios</span><span>Pedido por WhatsApp</span><span>Pago con Bizum o en mano</span></div>
+    </div>
+    <div class="hero-img"><img src="img/barco_1.jpg" alt="Reloj de incienso con forma de barco con dragón, impreso en 3D en color lila" width="1200" height="540"></div>
+  </div>
+
+  <!-- TIENDA -->
+  <section class="blk" id="tienda">
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Tienda</span>
+        <h2>Catálogo</h2>
+        <p>Elige, añade al pedido y envíamelo por WhatsApp. Te confirmo plazo y total antes de pagar nada. Puedes elegir el color de cada pieza.</p>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por categoría"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Las imágenes marcadas como «Diseño» son del modelo antes de imprimir: la pieza real puede variar un poco de color y acabado.</p>
+    </div>
+  </section>
+
+  <!-- IDEA A MEDIDA -->
+  <section class="blk" id="idea">
+    <div class="wrap idea">
+      <div class="side">
+        <span class="kicker">A medida</span>
+        <h2>¿Buscas algo que no está en la tienda?</h2>
+        <p class="muted">Cuéntame qué tienes en mente y te digo si se puede hacer, cuánto cuesta y para cuándo. Sin compromiso.</p>
+        <div class="ex"><b>Regalos personalizados</b><p>Un nombre, una fecha o una foto convertida en pieza única.</p></div>
+        <div class="ex"><b>Piezas útiles y repuestos</b><p>Ese soporte, gancho o pieza rota que no encuentras en ninguna tienda.</p></div>
+        <div class="ex"><b>Figuras y decoración</b><p>Figuras de diseño propio, impresas y pintadas si quieres color.</p></div>
+        <div class="ex"><b>Para tu negocio o asociación</b><p>Llaveros con logo, detalles para eventos y pequeñas tiradas.</p></div>
+      </div>
+      <div class="box">
+        <form class="form" id="ideaForm" novalidate>
+          <label>¿Qué te gustaría?
+            <select id="iTipo">
+              <option>Un regalo personalizado</option>
+              <option>Una figura o decoración</option>
+              <option>Una pieza útil o un repuesto</option>
+              <option>Algo para mi negocio o asociación</option>
+              <option>Otra cosa</option>
+            </select>
+          </label>
+          <label>Descríbelo
+            <textarea id="iDesc" maxlength="1200" placeholder="Por ejemplo: un soporte para colgar los auriculares en el borde de la mesa, de unos 15 cm, en negro."></textarea>
+          </label>
+          <div class="two">
+            <label><span>Tamaño aproximado <span class="opt">(opcional)</span></span><input id="iTam" maxlength="80" placeholder="Ej.: como una mano, 10 cm…"></label>
+            <label><span>Color <span class="opt">(opcional)</span></span><input id="iColor" maxlength="80" placeholder="Ej.: negro y verde"></label>
+          </div>
+          <div class="two">
+            <label>¿Pintada?
+              <select id="iPint"><option>Me da igual</option><option>Sí, con colores pintados</option><option>No, de un solo color</option></select>
+            </label>
+            <label>¿Para cuándo?<input id="iFecha" maxlength="60" placeholder="Ej.: antes del 20 de diciembre"></label>
+          </div>
+          <div class="two">
+            <label>Presupuesto orientativo
+              <select id="iPres"><option>No lo sé</option><option>Menos de 10 €</option><option>10 – 25 €</option><option>25 – 50 €</option><option>Más de 50 €</option></select>
+            </label>
+            <label>Tu nombre<input id="iNombre" maxlength="60" autocomplete="name"></label>
+          </div>
+          <label>Entrega
+            <select id="iEntrega"><option>Recogida en mano en Valencia</option><option>Envío a domicilio</option></select>
+          </label>
+          <p class="muted fs14">Si tienes una foto, un dibujo o un enlace de referencia, mándamelo en el mismo chat de WhatsApp.</p>
+          <label class="chk"><input type="checkbox" id="iOk"> <span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+          <p class="err" id="iErr" role="alert"></p>
+          <button class="btn wa" type="submit">Enviar mi idea por WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRABAJOS -->
+  <section class="blk" id="trabajos">
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Portfolio</span>
+        <h2>Trabajos hechos</h2>
+        <p>Algunas piezas diseñadas e impresas en el taller. Toca una foto para verla en grande.</p>
+      </div>
+      <div class="works" id="works"></div>
+    </div>
+  </section>
+
+  <!-- PUEBLOS -->
+  <section class="blk" id="pueblos">
+    <div class="wrap">
+      <div class="town">
+        <div>
+          <span class="kicker">Pueblos, fiestas y asociaciones</span>
+          <h2 class="mt10">Recuerdos de tu pueblo</h2>
+          <p class="muted mt12">Llaveros y piezas inspiradas en monumentos y sitios emblemáticos. Hechos por encargo para comisiones de fiestas, asociaciones, peñas y comercios.</p>
+          <ul><li>Diseño a partir de tu monumento o símbolo</li><li>Tiradas pequeñas y medianas</li><li>Precio por cantidad</li></ul>
+        </div>
+        <div><a class="btn sec" id="townBtn" href="#">Pedir información</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO COMPRAR -->
+  <section class="blk" id="como">
+    <div class="wrap">
+      <div class="blk-h"><span class="kicker">Así de fácil</span><h2>Cómo comprar</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Elige</h3><p>Añade piezas al pedido o cuéntame tu idea. Elige color y, si lleva nombre, escríbelo.</p></div>
+        <div class="step"><h3>Envía por WhatsApp</h3><p>Se abre WhatsApp con el pedido ya escrito. Solo tienes que pulsar enviar.</p></div>
+        <div class="step"><h3>Te confirmo</h3><p>Te respondo con el total, los gastos de envío si los hay y la fecha de entrega.</p></div>
+        <div class="step"><h3>Recibe</h3><p>Pagas con Bizum (o en mano al recoger) y lo recoges en Valencia o te llega a casa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="blk" id="faq">
+    <div class="wrap">
+      <div class="blk-h"><span class="kicker">Dudas</span><h2>Preguntas frecuentes</h2></div>
+      <details><summary>¿Cuánto tarda un pedido?</summary><p>Las piezas del catálogo suelen estar listas en 2 a 5 días. Los encargos a medida dependen del diseño: te doy la fecha al confirmar.</p></details>
+      <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España. El coste depende del tamaño y del destino; te lo digo antes de que pagues. En Valencia ciudad también puedes recogerlo en mano, gratis.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Con Bizum o en efectivo al recoger. En envíos y en piezas personalizadas se paga por Bizum antes de preparar el pedido.</p></details>
+      <details><summary>¿De qué material son las piezas?</summary><p>De PLA, un plástico de origen vegetal, o PETG para piezas que necesitan más resistencia. No son aptas para niños menores de 3 años (tienen piezas pequeñas) ni para estar en contacto con comida o al sol dentro del coche.</p></details>
+      <details><summary>¿Puedo elegir el color?</summary><p>Sí. Al añadir una pieza eliges el color entre los disponibles. Si eliges «Color sorpresa» uso el que mejor le quede.</p></details>
+      <details><summary>¿Puedo devolver un pedido?</summary><p>Las piezas del catálogo sin personalizar tienen 14 días para devolverlas. Las personalizadas o hechas a medida no se pueden devolver, salvo que lleguen defectuosas. Lo tienes todo en las <a href="condiciones.html">condiciones de venta</a>.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#inicio"><img src="img/logo.svg" alt="" width="32" height="32"><span><span class="g">LINKAZO</span> <span class="c">LAB</span></span></a>
+        <p class="mt10">Impresión 3D en Valencia.<br>Diseños propios y encargos a medida.</p>
+      </div>
+      <div><h3>Contacto</h3><a href="#" id="waFoot">WhatsApp</a><span id="mailFoot"></span></div>
+      <div><h3>Sígueme</h3><span id="redes"></span></div>
+      <div><h3>Legal</h3><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones de venta y envío</a></div>
+    </div>
+    <p class="legal-copy">© <span id="yr"></span> Linkazo Lab. Esta web no usa cookies ni guarda tus datos: tu pedido solo se guarda en tu propio navegador hasta que lo envías.</p>
+  </div>
+</footer>
+
+<!-- Carrito -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <header><h2 id="cartTitle" class="h18">Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">✕</button></header>
+  <div class="body">
+    <div id="lines"></div>
+    <div class="tot" id="totRow"><span>Total productos</span><span id="tot">0,00 €</span></div>
+    <form class="form" id="orderForm" novalidate>
+      <label>Nombre<input id="oNombre" maxlength="60" autocomplete="name" required></label>
+      <label>Entrega
+        <select id="oEntrega"><option value="recogida">Recogida en mano en Valencia (gratis)</option><option value="envio">Envío a domicilio (te digo el coste)</option></select>
+      </label>
+      <div id="envioFields" hidden class="form">
+        <label>Dirección<input id="oDir" maxlength="120" autocomplete="street-address"></label>
+        <div class="two">
+          <label>Código postal<input id="oCP" maxlength="5" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>Población<input id="oPob" maxlength="60" autocomplete="address-level2"></label>
+        </div>
+        <label>Provincia<input id="oProv" maxlength="40" autocomplete="address-level1"></label>
+      </div>
+      <label>Pago preferido
+        <select id="oPago"><option>Bizum</option><option>Efectivo al recoger</option></select>
+      </label>
+      <label><span>Notas <span class="opt">(opcional)</span></span><textarea id="oNotas" maxlength="500" placeholder="Para cuándo lo necesitas, si es para regalo…"></textarea></label>
+      <label class="chk"><input type="checkbox" id="oOk"> <span>Acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de venta</a> y la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+      <p class="err" id="oErr" role="alert"></p>
+    </form>
+  </div>
+  <footer>
+    <button class="btn wa" id="sendOrder">Enviar pedido por WhatsApp</button>
+    <p class="muted fs13 center">No pagas nada ahora. Te confirmo total y plazo por WhatsApp.</p>
+  </footer>
+</aside>
+
+<!-- Visor -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="x" id="lbx" aria-label="Cerrar">✕</button>
+  <button class="p" id="lbp" aria-label="Anterior">‹</button>
+  <img id="lbimg" alt="">
+  <button class="n" id="lbn" aria-label="Siguiente">›</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

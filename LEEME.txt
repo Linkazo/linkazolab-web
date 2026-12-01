@@ -1,0 +1,14 @@
+WEB LINKAZO LAB (estática, para GitHub Pages) · 01/12/2026
+
+Qué cambiar:
+- js/catalogo.js  -> productos y precios (campo p)
+- js/config.js    -> WhatsApp, aviso de Navidad, datos del titular (legal), redes, colores
+- img/            -> fotos (900x675 en la tienda; horizontales, fondo liso)
+
+Publicar (gratis): subir esta carpeta a un repo público "linkazolab-web" ->
+Settings > Pages > Deploy from a branch > main / (root) > Save -> https://linkazo.github.io/linkazolab-web/
+
+Antes de publicar: rellenar titular (nombre, nif, email, domicilio) en js/config.js,
+si no, los textos legales muestran "[pendiente]".
+Seguridad: sin servidor, sin cookies, CSP estricta, nada externo (fuentes Orbitron/Inter OFL incluidas).
+Los pedidos salen como mensaje prellenado a wa.me (el cliente pulsa enviar).
