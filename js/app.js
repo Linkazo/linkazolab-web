@@ -92,12 +92,21 @@
   var KEY = "lkz_pedido_v1", cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function (l) { return byId[l.id] && l.q > 0 && l.q < 100; }); } catch (e) { cart = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
-  function lineTotal(l) {
-    var p = byId[l.id];
-    if (p.pack) { var packs = Math.floor(l.q / p.pack[0]); return packs * p.pack[1] + (l.q % p.pack[0]) * p.p; }
-    return p.p * l.q;
+  /* Precio sin descuento de cada línea; los packs se aplican sumando TODAS las
+     unidades del mismo producto (aunque lleven nombres o colores distintos). */
+  function lineTotal(l) { return byId[l.id].p * l.q; }
+  function packs() {
+    var units = {}, out = [];
+    cart.forEach(function (l) { if (byId[l.id].pack) units[l.id] = (units[l.id] || 0) + l.q; });
+    Object.keys(units).forEach(function (id) {
+      var p = byId[id], n = Math.floor(units[id] / p.pack[0]);
+      var save = Math.round((n * (p.pack[0] * p.p - p.pack[1])) * 100) / 100;
+      if (n > 0 && save > 0) out.push({ id: id, n: n, save: save, label: p.n + ": " + p.pack[0] + " por " + eur(p.pack[1]) + (n > 1 ? " (×" + n + ")" : "") });
+    });
+    return out;
   }
-  function total() { return cart.reduce(function (s, l) { return s + lineTotal(l); }, 0); }
+  function subtotal() { return cart.reduce(function (s, l) { return s + lineTotal(l); }, 0); }
+  function total() { return subtotal() - packs().reduce(function (s, d) { return s + d.save; }, 0); }
   function addToCart(id, color, name) {
     var ex = cart.filter(function (l) { return l.id === id && l.color === color && l.name === name; })[0];
     if (ex) ex.q = Math.min(99, ex.q + 1); else cart.push({ id: id, color: color, name: name, q: 1 });
@@ -120,6 +129,8 @@
         el("div", { class: "qty" }, [minus, el("span", { text: String(l.q) }), plus])
       ]));
     });
+    var dl = $("discounts"); dl.textContent = "";
+    packs().forEach(function (d) { dl.appendChild(el("div", { class: "disc" }, [el("span", { text: "Descuento " + d.label }), el("span", { text: "−" + eur(d.save) })])); });
     $("tot").textContent = eur(total());
     $("totRow").hidden = !cart.length;
     $("sendOrder").disabled = !cart.length;
@@ -150,6 +161,7 @@
     var r = ref();
     var t = "Hola Linkazo Lab 👋 Quiero hacer este pedido (" + r + "):\n\n";
     cart.forEach(function (l) { var p = byId[l.id]; t += "• " + l.q + " × " + p.n + " — " + l.color + (l.name ? " — nombre: «" + l.name + "»" : "") + " — " + eur(lineTotal(l)) + "\n"; });
+    packs().forEach(function (d) { t += "• Descuento " + d.label + " — −" + eur(d.save) + "\n"; });
     t += "\nTotal productos: " + eur(total()) + "\n";
     t += "Entrega: " + (env ? "envío a domicilio (dime el coste)" : "recogida en mano en Valencia") + "\n";
     if (env) t += "Dirección: " + dir + ", " + cp + " " + pob + (prov ? " (" + prov + ")" : "") + "\n";

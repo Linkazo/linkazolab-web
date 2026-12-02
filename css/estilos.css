@@ -198,3 +198,4 @@ footer a:hover{color:var(--green)}
 footer a.inl{display:inline;padding:0}
 .legal ol{padding-left:20px;color:#c9d2e0}
 .mt0{margin:0}
+.disc{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--green);padding:4px 0}
