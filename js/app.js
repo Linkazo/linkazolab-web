@@ -206,31 +206,137 @@
     { t: "Figuras pintadas", k: "real", d: "Impresas en un solo color y pintadas después. Hechas como regalo; no están a la venta.",
       f: [["16_lugia_horizontal_frontal", "Figura grande pintada"], ["19_lugia_horizontal_tres_cuartos", "Tres cuartos"], ["07_mew_plano_general_3", "Figura pequeña pintada"]] }
   ];
-  var flat = [];
   WORKS.forEach(function (w) {
     var gal = el("div", { class: "gal" });
     w.f.forEach(function (f) {
-      var i = flat.length; flat.push({ src: "img/" + f[0] + ".jpg", alt: w.t + ": " + f[1] });
-      var b = el("button", { type: "button", "aria-label": "Ampliar: " + w.t + ", " + f[1] }, [el("img", { src: "img/" + f[0] + ".jpg", alt: w.t + ": " + f[1], loading: "lazy" })]);
-      b.addEventListener("click", function () { show(i); });
-      gal.appendChild(b);
+      gal.appendChild(el("button", { type: "button", "aria-label": "Ampliar: " + w.t + ", " + f[1] }, [el("img", { src: "img/" + f[0] + ".jpg", alt: w.t + ": " + f[1], loading: "lazy" })]));
     });
     var h = el("h3", { text: w.t }); h.appendChild(el("span", { class: "pill " + w.k, text: w.k === "real" ? "Foto real" : "Diseño" }));
     $("works").appendChild(el("div", { class: "work" }, [el("div", { class: "txt" }, [h, el("p", { text: w.d })]), gal]));
   });
-  var cur = 0, lb = $("lb"), lbimg = $("lbimg");
-  function show(i) { cur = (i + flat.length) % flat.length; lbimg.src = flat[cur].src; lbimg.alt = flat[cur].alt; lb.hidden = false; $("lbx").focus(); }
-  $("lbx").addEventListener("click", function () { lb.hidden = true; });
+
+  /* ---------- Visor de fotos con zoom ----------
+     Cualquier foto dentro de un bloque con data-zoom (portada, tienda, trabajos) o con
+     class="zoom" se puede ampliar. Las fotos que se añadan en el futuro ahí funcionan solas.
+     Zoom: rueda del ratón, doble clic / doble toque, pellizcar, botones + y −. Arrastrar para moverse. */
+  var lb = $("lb"), lbimg = $("lbimg"), set = [], cur = 0;
+  var S = 1, TX = 0, TY = 0, MAXS = 5, ptrs = {}, gesture = null, lastTap = 0, opener = null;
+  function zoomable(img) { return img && img.tagName === "IMG" && (img.classList.contains("zoom") || img.closest("[data-zoom]")); }
+  function apply() {
+    lbimg.style.transform = "translate(" + TX + "px," + TY + "px) scale(" + S + ")";
+    lb.classList.toggle("zoomed", S > 1.01);
+  }
+  function clamp() {
+    var w = lbimg.offsetWidth * S, h = lbimg.offsetHeight * S;
+    var mx = Math.max(0, (w - lb.clientWidth) / 2), my = Math.max(0, (h - lb.clientHeight) / 2);
+    TX = Math.min(mx, Math.max(-mx, TX)); TY = Math.min(my, Math.max(-my, TY));
+  }
+  function reset() { S = 1; TX = 0; TY = 0; apply(); }
+  function zoomAt(ns, x, y) {
+    ns = Math.min(MAXS, Math.max(1, ns));
+    var r = lbimg.getBoundingClientRect();
+    var cx = r.left + r.width / 2 - TX, cy = r.top + r.height / 2 - TY;
+    if (x == null) { x = cx; y = cy; }
+    var px = x - cx, py = y - cy;
+    TX = px - (px - TX) * (ns / S); TY = py - (py - TY) * (ns / S); S = ns;
+    if (S === 1) { TX = 0; TY = 0; }
+    clamp(); apply();
+  }
+  function show(i) {
+    cur = (i + set.length) % set.length;
+    lbimg.src = set[cur].src; lbimg.alt = set[cur].alt; reset();
+    lb.classList.toggle("single", set.length < 2);
+    lb.hidden = false; document.body.classList.add("noscroll"); $("lbx").focus();
+  }
+  function close() { lb.hidden = true; reset(); document.body.classList.remove("noscroll"); if (opener) opener.focus(); }
+  function openFrom(img) {
+    var group = img.closest("[data-zoom]");
+    var imgs = group ? Array.prototype.filter.call(group.querySelectorAll("img"), zoomable) : [img];
+    set = imgs.map(function (m) { return { src: m.currentSrc || m.src, alt: m.alt }; });
+    opener = img.closest("button") || img;
+    show(Math.max(0, imgs.indexOf(img)));
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.tagName === "BUTTON" && t.querySelector("img")) t = t.querySelector("img");
+    if (!zoomable(t) || lb.contains(t)) return;
+    e.preventDefault(); openFrom(t);
+  });
+  /* Teclado: las fotos de la tienda y la portada también se abren con Intro */
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && zoomable(e.target)) { e.preventDefault(); openFrom(e.target); }
+  });
+  function markFocusable() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-zoom] img, img.zoom"), function (m) {
+      if (!m.closest("button") && !m.hasAttribute("tabindex")) { m.setAttribute("tabindex", "0"); m.setAttribute("role", "button"); m.setAttribute("aria-label", "Ampliar foto: " + m.alt); }
+    });
+  }
+  markFocusable(); new MutationObserver(markFocusable).observe(document.body, { childList: true, subtree: true });
+
+  $("lbx").addEventListener("click", close);
   $("lbp").addEventListener("click", function () { show(cur - 1); });
   $("lbn").addEventListener("click", function () { show(cur + 1); });
-  lb.addEventListener("click", function (e) { if (e.target === lb) lb.hidden = true; });
-  var sx = null;
-  lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  $("lbin").addEventListener("click", function () { zoomAt(S * 1.6); });
+  $("lbout").addEventListener("click", function () { zoomAt(S / 1.6); });
+  lb.addEventListener("click", function (e) { if (e.target === lb && S <= 1.01) close(); });
+  lb.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(S * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
+  lbimg.addEventListener("dblclick", function (e) { zoomAt(S > 1.01 ? 1 : 2.5, e.clientX, e.clientY); });
+  lbimg.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+  /* Dedos y ratón: arrastrar, pellizcar, deslizar para cambiar de foto y doble toque */
+  function pts() { return Object.keys(ptrs).map(function (k) { return ptrs[k]; }); }
+  lb.addEventListener("pointerdown", function (e) {
+    if (e.target.tagName === "BUTTON") return;
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var p = pts();
+    if (p.length === 2) {
+      gesture = { type: "pinch", d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), s: S };
+    } else if (p.length === 1) {
+      gesture = { type: S > 1.01 ? "pan" : "swipe", x: e.clientX, y: e.clientY, tx: TX, ty: TY, moved: false };
+    }
+  });
+  lb.addEventListener("pointermove", function (e) {
+    if (!ptrs[e.pointerId] || !gesture) return;
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var p = pts();
+    if (gesture.type === "pinch" && p.length === 2) {
+      var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      zoomAt(gesture.s * d / gesture.d, (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+    } else if (gesture.type === "pan") {
+      TX = gesture.tx + e.clientX - gesture.x; TY = gesture.ty + e.clientY - gesture.y;
+      if (Math.abs(e.clientX - gesture.x) + Math.abs(e.clientY - gesture.y) > 4) gesture.moved = true;
+      clamp(); apply();
+    }
+  });
+  function up(e) {
+    if (!ptrs[e.pointerId]) return;
+    delete ptrs[e.pointerId];
+    var g = gesture;
+    if (g && g.type === "swipe" && e.type === "pointerup") {
+      var dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && set.length > 1) show(cur + (dx < 0 ? 1 : -1));
+      else if (e.pointerType === "touch" && Math.abs(dx) < 10 && Math.abs(dy) < 10 && e.target === lbimg) {
+        var now = Date.now();
+        if (now - lastTap < 300) { zoomAt(S > 1.01 ? 1 : 2.5, e.clientX, e.clientY); lastTap = 0; } else lastTap = now;
+      }
+    } else if (g && g.type === "pan" && !g.moved && e.pointerType === "touch" && e.target === lbimg) {
+      var n = Date.now();
+      if (n - lastTap < 300) { zoomAt(1); lastTap = 0; } else lastTap = n;
+    }
+    gesture = null;
+    var p = pts();
+    if (p.length === 1) gesture = { type: S > 1.01 ? "pan" : "none", x: p[0].x, y: p[0].y, tx: TX, ty: TY, moved: true };
+  }
+  lb.addEventListener("pointerup", up); lb.addEventListener("pointercancel", up);
+  window.addEventListener("resize", function () { if (!lb.hidden) { clamp(); apply(); } });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { if (!lb.hidden) lb.hidden = true; else if (!$("drawer").hidden) closeCart(); }
-    if (!lb.hidden && e.key === "ArrowLeft") show(cur - 1);
-    if (!lb.hidden && e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "Escape") { if (!lb.hidden) close(); else if (!$("drawer").hidden) closeCart(); }
+    if (lb.hidden) return;
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "+" || e.key === "=") zoomAt(S * 1.6);
+    if (e.key === "-") zoomAt(S / 1.6);
+    if (e.key === "0") zoomAt(1);
   });
 
   drawFilters(); drawGrid(); drawCart();

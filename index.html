@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://linkazo.github.io/linkazolab-web/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/estilos.css?v=20261202c">
+<link rel="stylesheet" href="css/estilos.css?v=20261202d">
 </head>
 <body>
 <a class="sr" href="#tienda">Saltar a la tienda</a>
@@ -50,7 +50,7 @@
       </div>
       <div class="badges"><span>Diseños propios</span><span>Pedido por WhatsApp</span><span>Pago con Bizum o en mano</span></div>
     </div>
-    <figure class="hero-img mt0"><img src="img/19_lugia_horizontal_tres_cuartos.jpg" alt="Figura de un dragón pájaro blanco y azul con las alas abiertas, impresa en 3D y pintada" width="1200" height="540"><figcaption><b>Foto real</b> · Figura impresa y pintada en el taller, como ejemplo de acabado. ¿Tienes una idea? Hacemos piezas personalizadas por encargo: <a href="#idea">cuéntanosla</a>.</figcaption></figure>
+    <figure class="hero-img mt0" data-zoom><img src="img/19_lugia_horizontal_tres_cuartos.jpg" alt="Figura de un dragón pájaro blanco y azul con las alas abiertas, impresa en 3D y pintada" width="1200" height="540"><figcaption><b>Foto real</b> · Figura impresa y pintada en el taller, como ejemplo de acabado. ¿Tienes una idea? Hacemos piezas personalizadas por encargo: <a href="#idea">cuéntanosla</a>.</figcaption></figure>
   </div>
 
   <!-- TIENDA -->
@@ -62,7 +62,7 @@
         <p>Elige, añade al pedido y envíamelo por WhatsApp. Te confirmo plazo y total antes de pagar nada. Puedes elegir el color de cada pieza.</p>
       </div>
       <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por categoría"></div>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid" data-zoom></div>
       <p class="note">Las imágenes marcadas como «Diseño» son del modelo antes de imprimir: la pieza real puede variar un poco de color y acabado.</p>
     </div>
   </section>
@@ -129,7 +129,7 @@
         <h2>Trabajos hechos</h2>
         <p>Algunas piezas diseñadas e impresas en el taller. Toca una foto para verla en grande.</p>
       </div>
-      <div class="works" id="works"></div>
+      <div class="works" id="works" data-zoom></div>
     </div>
   </section>
 
@@ -231,11 +231,13 @@
   <button class="p" id="lbp" aria-label="Anterior">‹</button>
   <img id="lbimg" alt="">
   <button class="n" id="lbn" aria-label="Siguiente">›</button>
+  <div class="lbz"><button id="lbout" aria-label="Alejar">−</button><button id="lbin" aria-label="Acercar">+</button></div>
+  <p class="lbh">Pellizca, usa la rueda o haz doble toque para hacer zoom</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="js/config.js?v=20261202c"></script>
-<script src="js/catalogo.js?v=20261202c"></script>
-<script src="js/app.js?v=20261202c"></script>
+<script src="js/config.js?v=20261202d"></script>
+<script src="js/catalogo.js?v=20261202d"></script>
+<script src="js/app.js?v=20261202d"></script>
 </body>
 </html>
