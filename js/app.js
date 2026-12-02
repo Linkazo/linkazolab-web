@@ -193,18 +193,20 @@
     openWA(t);
   });
 
-  /* ---------- Trabajos (portfolio) ---------- */
+  /* ---------- Hecho en el taller (ejemplos reales) ---------- */
   var WORKS = [
-    { t: "Maletín de herramientas", k: "real", d: "250 × 180 × 150 mm, cien por cien impreso y sin tornillos. Asa delante, compartimentos interiores y tapa con logo.",
+    { t: "Reloj de pared con foto", k: "real", d: "Un regalo único: la foto de la pareja en relieve con tonos de gris, sus nombres y los números alrededor, con un mecanismo de reloj de verdad. Lo hacemos con tu foto y los nombres que quieras.",
+      f: [["reloj_abuelos_1", "El reloj colgado en casa"], ["reloj_abuelos_2", "La foto en relieve"], ["reloj_abuelos_3", "Nombres y números"]] },
+    { t: "Figuras pintadas", k: "real", d: "Impresas en un solo color y pintadas después, con sus sombras y detalles. Así queda una pieza con acabado pintado.",
+      f: [["19_lugia_horizontal_tres_cuartos", "Tres cuartos"], ["16_lugia_horizontal_frontal", "De frente"], ["07_mew_plano_general_3", "Figura pequeña pintada"]] },
+    { t: "Maletín de herramientas", k: "real", d: "250 × 180 × 150 mm, impreso entero y sin tornillos, con asa, compartimentos y tapa con logo. Si necesitas una caja u organizador a medida, te lo diseñamos.",
       f: [["01_maletin_frontal", "Frontal"], ["maletin_abierto", "Abierto con las herramientas"], ["02_maletin_interior", "Interior"], ["03_maletin_tapa_logo", "Tapa con logo"]] },
-    { t: "Soporte para monitor a medida", k: "real", d: "Diseñado con las medidas exactas del monitor. Impreso en PETG y en uso todos los días.",
-      f: [["04_soporte_monitor_trasera", "Vista trasera"], ["05_soporte_monitor_lateral", "Lateral"], ["06_soporte_monitor_detalle", "Detalle del anclaje"]] },
-    { t: "Reloj de incienso barco-dragón", k: "real", d: "Inspirado en los relojes de incienso japoneses: el barco marca el tiempo mientras se consume la varilla. Diseño propio.",
+    { t: "Reloj de incienso barco-dragón", k: "real", d: "Inspirado en los relojes de incienso japoneses: el barco marca el tiempo mientras se consume la varilla. Una pieza decorativa diferente.",
       f: [["barco_1", "Proa con el dragón"], ["barco_2", "Vista lateral"], ["barco_3", "Desde arriba"], ["barco_5", "Popa"]] },
+    { t: "Soporte para monitor a medida", k: "real", d: "Hecho con las medidas exactas del monitor, en PETG resistente y en uso todos los días. Si tienes algo que sujetar o arreglar, nos pasas las medidas y lo diseñamos.",
+      f: [["04_soporte_monitor_trasera", "Vista trasera"], ["05_soporte_monitor_lateral", "Lateral"], ["06_soporte_monitor_detalle", "Detalle del anclaje"]] },
     { t: "Máscaras tengu", k: "render", d: "Tres versiones de diseño propio: tradicional, karasu y cyberpunk. Para llevar puesta o colgar en la pared.",
-      f: [["tengu_tradicional", "Tradicional"], ["tengu_karasu", "Karasu"], ["tengu_cyberpunk", "Cyberpunk"]] },
-    { t: "Figuras pintadas", k: "real", d: "Impresas en un solo color y pintadas después. Hechas como regalo; no están a la venta.",
-      f: [["16_lugia_horizontal_frontal", "Figura grande pintada"], ["19_lugia_horizontal_tres_cuartos", "Tres cuartos"], ["07_mew_plano_general_3", "Figura pequeña pintada"]] }
+      f: [["tengu_tradicional", "Tradicional"], ["tengu_karasu", "Karasu"], ["tengu_cyberpunk", "Cyberpunk"]] }
   ];
   WORKS.forEach(function (w, wi) {
     var gal = el("div", { class: "gal" });
