@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://linkazo.github.io/linkazolab-web/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/estilos.css?v=20261202d">
+<link rel="stylesheet" href="css/estilos.css?v=20261202f">
 </head>
 <body>
 <a class="sr" href="#tienda">Saltar a la tienda</a>
@@ -50,7 +50,7 @@
       </div>
       <div class="badges"><span>Diseños propios</span><span>Pedido por WhatsApp</span><span>Pago con Bizum o en mano</span></div>
     </div>
-    <figure class="hero-img mt0" data-zoom><img src="img/19_lugia_horizontal_tres_cuartos.jpg" alt="Figura de un dragón pájaro blanco y azul con las alas abiertas, impresa en 3D y pintada" width="1200" height="540"><figcaption><b>Foto real</b> · Figura impresa y pintada en el taller, como ejemplo de acabado. ¿Tienes una idea? Hacemos piezas personalizadas por encargo: <a href="#idea">cuéntanosla</a>.</figcaption></figure>
+    <figure class="hero-img mt0" data-zoom><img src="img/19_lugia_horizontal_tres_cuartos.jpg" alt="Figura de un dragón pájaro blanco y azul con las alas abiertas, impresa en 3D y pintada" width="1200" height="540" data-info-t="Figura impresa y pintada" data-info-d="Hecha en el taller como ejemplo del acabado que podemos conseguir. ¿Tienes una idea? Hacemos piezas personalizadas por encargo."><figcaption><b>Foto real</b> · Figura impresa y pintada en el taller, como ejemplo de acabado. ¿Tienes una idea? Hacemos piezas personalizadas por encargo: <a href="#idea">cuéntanosla</a>.</figcaption></figure>
   </div>
 
   <!-- TIENDA -->
@@ -227,17 +227,20 @@
 
 <!-- Visor -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="lbst" id="lbst">
+    <img id="lbimg" alt="">
+    <button class="p" id="lbp" aria-label="Foto anterior">‹</button>
+    <button class="n" id="lbn" aria-label="Foto siguiente">›</button>
+    <div class="lbz"><button id="lbout" aria-label="Alejar">−</button><button id="lbin" aria-label="Acercar">+</button></div>
+    <p class="lbh">Pellizca, usa la rueda o haz doble toque para hacer zoom</p>
+  </div>
+  <aside class="lbinfo" id="lbinfo" aria-live="polite"></aside>
   <button class="x" id="lbx" aria-label="Cerrar">✕</button>
-  <button class="p" id="lbp" aria-label="Anterior">‹</button>
-  <img id="lbimg" alt="">
-  <button class="n" id="lbn" aria-label="Siguiente">›</button>
-  <div class="lbz"><button id="lbout" aria-label="Alejar">−</button><button id="lbin" aria-label="Acercar">+</button></div>
-  <p class="lbh">Pellizca, usa la rueda o haz doble toque para hacer zoom</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="js/config.js?v=20261202d"></script>
-<script src="js/catalogo.js?v=20261202d"></script>
-<script src="js/app.js?v=20261202d"></script>
+<script src="js/config.js?v=20261202f"></script>
+<script src="js/catalogo.js?v=20261202f"></script>
+<script src="js/app.js?v=20261202f"></script>
 </body>
 </html>

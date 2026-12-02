@@ -61,7 +61,7 @@
       .sort(function (x, y) { return (y.p.real ? 1 : 0) - (x.p.real ? 1 : 0) || x.i - y.i; })
       .map(function (x) { return x.p; })
       .forEach(function (p) {
-      var ph = el("div", { class: "ph" }, [el("img", { src: "img/" + p.img + ".jpg", alt: p.n, loading: "lazy", width: "900", height: "675" })]);
+      var ph = el("div", { class: "ph" }, [el("img", { src: "img/" + p.img + ".jpg", alt: p.n, loading: "lazy", width: "900", height: "675", "data-pid": p.id })]);
       ph.appendChild(p.real ? el("span", { class: "tag real", text: "Foto real" }) : el("span", { class: "tag render", text: "Diseño" }));
       if (p.top) ph.appendChild(el("span", { class: "tag top", text: p.top }));
       var opts = el("div", { class: "opts" });
@@ -206,10 +206,10 @@
     { t: "Figuras pintadas", k: "real", d: "Impresas en un solo color y pintadas después. Hechas como regalo; no están a la venta.",
       f: [["16_lugia_horizontal_frontal", "Figura grande pintada"], ["19_lugia_horizontal_tres_cuartos", "Tres cuartos"], ["07_mew_plano_general_3", "Figura pequeña pintada"]] }
   ];
-  WORKS.forEach(function (w) {
+  WORKS.forEach(function (w, wi) {
     var gal = el("div", { class: "gal" });
     w.f.forEach(function (f) {
-      gal.appendChild(el("button", { type: "button", "aria-label": "Ampliar: " + w.t + ", " + f[1] }, [el("img", { src: "img/" + f[0] + ".jpg", alt: w.t + ": " + f[1], loading: "lazy" })]));
+      gal.appendChild(el("button", { type: "button", "aria-label": "Ampliar: " + w.t + ", " + f[1] }, [el("img", { src: "img/" + f[0] + ".jpg", alt: w.t + ": " + f[1], loading: "lazy", "data-wi": String(wi), "data-cap": f[1] })]));
     });
     var h = el("h3", { text: w.t }); h.appendChild(el("span", { class: "pill " + w.k, text: w.k === "real" ? "Foto real" : "Diseño" }));
     $("works").appendChild(el("div", { class: "work" }, [el("div", { class: "txt" }, [h, el("p", { text: w.d })]), gal]));
@@ -219,7 +219,7 @@
      Cualquier foto dentro de un bloque con data-zoom (portada, tienda, trabajos) o con
      class="zoom" se puede ampliar. Las fotos que se añadan en el futuro ahí funcionan solas.
      Zoom: rueda del ratón, doble clic / doble toque, pellizcar, botones + y −. Arrastrar para moverse. */
-  var lb = $("lb"), lbimg = $("lbimg"), set = [], cur = 0;
+  var lb = $("lb"), st = $("lbst"), lbimg = $("lbimg"), info = $("lbinfo"), set = [], cur = 0;
   var S = 1, TX = 0, TY = 0, MAXS = 5, ptrs = {}, gesture = null, lastTap = 0, opener = null;
   function zoomable(img) { return img && img.tagName === "IMG" && (img.classList.contains("zoom") || img.closest("[data-zoom]")); }
   function apply() {
@@ -228,31 +228,102 @@
   }
   function clamp() {
     var w = lbimg.offsetWidth * S, h = lbimg.offsetHeight * S;
-    var mx = Math.max(0, (w - lb.clientWidth) / 2), my = Math.max(0, (h - lb.clientHeight) / 2);
+    var mx = Math.max(0, (w - st.clientWidth) / 2), my = Math.max(0, (h - st.clientHeight) / 2);
     TX = Math.min(mx, Math.max(-mx, TX)); TY = Math.min(my, Math.max(-my, TY));
   }
   function reset() { S = 1; TX = 0; TY = 0; apply(); }
+  /* Amplía dejando quieto el punto (x, y) de la foto. Al ampliar se oculta la ficha y la
+     foto gana sitio, así que se mide el punto antes y se recoloca después. */
   function zoomAt(ns, x, y) {
     ns = Math.min(MAXS, Math.max(1, ns));
     var r = lbimg.getBoundingClientRect();
-    var cx = r.left + r.width / 2 - TX, cy = r.top + r.height / 2 - TY;
-    if (x == null) { x = cx; y = cy; }
-    var px = x - cx, py = y - cy;
-    TX = px - (px - TX) * (ns / S); TY = py - (py - TY) * (ns / S); S = ns;
+    if (x == null) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    var fx = Math.min(1, Math.max(0, (x - r.left) / r.width)), fy = Math.min(1, Math.max(0, (y - r.top) / r.height));
+    lb.classList.toggle("zoomed", ns > 1.01);
+    var r2 = lbimg.getBoundingClientRect();
+    var cx = r2.left + r2.width / 2 - TX, cy = r2.top + r2.height / 2 - TY;
+    var px = (fx - 0.5) * lbimg.offsetWidth, py = (fy - 0.5) * lbimg.offsetHeight;
+    S = ns; TX = x - cx - px * S; TY = y - cy - py * S;
     if (S === 1) { TX = 0; TY = 0; }
     clamp(); apply();
   }
+
+  /* Ficha al lado de la foto: producto (precio y añadir), trabajo o portada */
+  function cartUnits() { return cart.reduce(function (s, l) { return s + l.q; }, 0); }
+  function viewCartBtn() {
+    var n = cartUnits();
+    var b = el("button", { class: "ghost", type: "button", text: n ? "Ver mi pedido (" + n + ")" : "Ver mi pedido" });
+    b.addEventListener("click", function () { close(true); openCart(); });
+    return b;
+  }
+  function drawInfo(e) {
+    info.textContent = "";
+    lb.classList.toggle("noinfo", !e.pid && e.wi == null && !e.ht);
+    if (e.pid) {
+      var p = byId[e.pid];
+      info.appendChild(el("span", { class: "tagl " + (p.real ? "real" : "render"), text: p.real ? "Foto real" : "Diseño" }));
+      info.appendChild(el("h3", { text: p.n }));
+      var price = el("div", { class: "price", text: eur(p.p) });
+      if (p.pack) price.appendChild(el("small", { text: p.pack[0] + " por " + eur(p.pack[1]) }));
+      info.appendChild(price);
+      info.appendChild(el("p", { text: p.d }));
+      var opts = el("div", { class: "opts" });
+      var cs = colorSelect("lbcol"), cardCol = $("col-" + p.id);
+      if (cardCol) cs.value = cardCol.value;
+      opts.appendChild(el("label", null, ["Color", cs]));
+      var ni = null;
+      if (p.nombre) {
+        ni = el("input", { id: "lbnom", maxlength: "14", placeholder: "Escribe el nombre", autocomplete: "off" });
+        opts.appendChild(el("label", null, ["Nombre (máx. 14 letras)", ni]));
+      }
+      info.appendChild(opts);
+      var add = el("button", { class: "add", type: "button", text: "Añadir al pedido" });
+      var acts = el("div", { class: "acts" }, [add, viewCartBtn()]);
+      add.addEventListener("click", function () {
+        var name = ni ? clean(ni.value, 14) : "";
+        if (ni && !name) { ni.focus(); toast("Escribe el nombre que quieres"); return; }
+        addToCart(p.id, cs.value, name);
+        if (ni) ni.value = "";
+        acts.replaceChild(viewCartBtn(), acts.lastChild);
+      });
+      info.appendChild(acts);
+    } else if (e.wi != null) {
+      var w = WORKS[e.wi];
+      info.appendChild(el("span", { class: "tagl " + w.k, text: w.k === "real" ? "Foto real" : "Diseño" }));
+      info.appendChild(el("h3", { text: w.t }));
+      if (e.cap) info.appendChild(el("p", { class: "cap", text: e.cap }));
+      info.appendChild(el("p", { text: w.d }));
+      info.appendChild(ideaBtn("¿Quieres algo parecido? Cuéntanos tu idea"));
+    } else if (e.ht) {
+      info.appendChild(el("span", { class: "tagl real", text: "Foto real" }));
+      info.appendChild(el("h3", { text: e.ht }));
+      info.appendChild(el("p", { text: e.hd }));
+      info.appendChild(ideaBtn("Cuéntanos tu idea"));
+    }
+  }
+  function ideaBtn(t) {
+    var b = el("button", { class: "add", type: "button", text: t });
+    b.addEventListener("click", function () { close(true); location.hash = "#idea"; var s = $("idea"); if (s) s.scrollIntoView(); });
+    return el("div", { class: "acts" }, [b]);
+  }
   function show(i) {
     cur = (i + set.length) % set.length;
-    lbimg.src = set[cur].src; lbimg.alt = set[cur].alt; reset();
+    var e = set[cur];
+    lbimg.src = e.src; lbimg.alt = e.alt;
+    drawInfo(e); reset();
     lb.classList.toggle("single", set.length < 2);
-    lb.hidden = false; document.body.classList.add("noscroll"); $("lbx").focus();
+    lb.hidden = false; document.body.classList.add("noscroll");
+    if (!lb.contains(document.activeElement)) $("lbx").focus();
   }
-  function close() { lb.hidden = true; reset(); document.body.classList.remove("noscroll"); if (opener) opener.focus(); }
+  function close(keepFocus) { lb.hidden = true; reset(); document.body.classList.remove("noscroll"); if (opener && !keepFocus) opener.focus(); }
   function openFrom(img) {
     var group = img.closest("[data-zoom]");
     var imgs = group ? Array.prototype.filter.call(group.querySelectorAll("img"), zoomable) : [img];
-    set = imgs.map(function (m) { return { src: m.currentSrc || m.src, alt: m.alt }; });
+    set = imgs.map(function (m) {
+      return { src: m.currentSrc || m.src, alt: m.alt, pid: m.getAttribute("data-pid"),
+        wi: m.hasAttribute("data-wi") ? +m.getAttribute("data-wi") : null, cap: m.getAttribute("data-cap"),
+        ht: m.getAttribute("data-info-t"), hd: m.getAttribute("data-info-d") };
+    });
     opener = img.closest("button") || img;
     show(Math.max(0, imgs.indexOf(img)));
   }
@@ -273,19 +344,19 @@
   }
   markFocusable(); new MutationObserver(markFocusable).observe(document.body, { childList: true, subtree: true });
 
-  $("lbx").addEventListener("click", close);
+  $("lbx").addEventListener("click", function () { close(); });
   $("lbp").addEventListener("click", function () { show(cur - 1); });
   $("lbn").addEventListener("click", function () { show(cur + 1); });
   $("lbin").addEventListener("click", function () { zoomAt(S * 1.6); });
   $("lbout").addEventListener("click", function () { zoomAt(S / 1.6); });
-  lb.addEventListener("click", function (e) { if (e.target === lb && S <= 1.01) close(); });
-  lb.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(S * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
+  st.addEventListener("click", function (e) { if (e.target === st && S <= 1.01) close(); });
+  st.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(S * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
   lbimg.addEventListener("dblclick", function (e) { zoomAt(S > 1.01 ? 1 : 2.5, e.clientX, e.clientY); });
   lbimg.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   /* Dedos y ratón: arrastrar, pellizcar, deslizar para cambiar de foto y doble toque */
   function pts() { return Object.keys(ptrs).map(function (k) { return ptrs[k]; }); }
-  lb.addEventListener("pointerdown", function (e) {
+  st.addEventListener("pointerdown", function (e) {
     if (e.target.tagName === "BUTTON") return;
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     var p = pts();
@@ -295,7 +366,7 @@
       gesture = { type: S > 1.01 ? "pan" : "swipe", x: e.clientX, y: e.clientY, tx: TX, ty: TY, moved: false };
     }
   });
-  lb.addEventListener("pointermove", function (e) {
+  st.addEventListener("pointermove", function (e) {
     if (!ptrs[e.pointerId] || !gesture) return;
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     var p = pts();
@@ -327,11 +398,11 @@
     var p = pts();
     if (p.length === 1) gesture = { type: S > 1.01 ? "pan" : "none", x: p[0].x, y: p[0].y, tx: TX, ty: TY, moved: true };
   }
-  lb.addEventListener("pointerup", up); lb.addEventListener("pointercancel", up);
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
   window.addEventListener("resize", function () { if (!lb.hidden) { clamp(); apply(); } });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { if (!lb.hidden) close(); else if (!$("drawer").hidden) closeCart(); }
-    if (lb.hidden) return;
+    if (lb.hidden || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.key === "ArrowLeft") show(cur - 1);
     if (e.key === "ArrowRight") show(cur + 1);
     if (e.key === "+" || e.key === "=") zoomAt(S * 1.6);
