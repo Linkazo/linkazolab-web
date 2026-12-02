@@ -55,6 +55,8 @@ p{margin:0}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-img{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
 .hero-img img{width:100%;height:auto}
+.hero-img figcaption{font-size:13px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+.hero-img figcaption b{color:var(--green)}
 .badges{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:14px;color:var(--muted)}
 .badges span::before{content:"◆ ";color:var(--green)}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:32px}}
@@ -85,6 +87,7 @@ section.blk{padding:56px 0;border-top:1px solid var(--line)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .tag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(11,13,20,.85)}
 .card .tag.render{color:var(--amber)}
+.card .tag.real{color:var(--green)}
 .card .tag.top{left:auto;right:8px;color:var(--green)}
 .card .bd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .bd p{font-size:14px;color:var(--muted)}
@@ -194,3 +197,4 @@ footer a:hover{color:var(--green)}
 .mt10{margin-top:10px}.mt12{margin-top:12px}.fs14{font-size:14px}.fs13{font-size:13px}.center{text-align:center}.h18{font-size:18px}
 footer a.inl{display:inline;padding:0}
 .legal ol{padding-left:20px;color:#c9d2e0}
+.mt0{margin:0}

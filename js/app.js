@@ -56,9 +56,13 @@
   }
   function drawGrid() {
     var g = $("grid"); g.textContent = "";
-    CAT.filter(function (p) { return filter === "todo" || p.c === filter; }).forEach(function (p) {
+    CAT.filter(function (p) { return filter === "todo" || p.c === filter; })
+      .map(function (p, i) { return { p: p, i: i }; })
+      .sort(function (x, y) { return (y.p.real ? 1 : 0) - (x.p.real ? 1 : 0) || x.i - y.i; })
+      .map(function (x) { return x.p; })
+      .forEach(function (p) {
       var ph = el("div", { class: "ph" }, [el("img", { src: "img/" + p.img + ".jpg", alt: p.n, loading: "lazy", width: "900", height: "675" })]);
-      if (p.r) ph.appendChild(el("span", { class: "tag render", text: "Diseño" }));
+      ph.appendChild(p.real ? el("span", { class: "tag real", text: "Foto real" }) : el("span", { class: "tag render", text: "Diseño" }));
       if (p.top) ph.appendChild(el("span", { class: "tag top", text: p.top }));
       var opts = el("div", { class: "opts" });
       var cs = colorSelect("col-" + p.id);
