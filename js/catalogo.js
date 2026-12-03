@@ -14,7 +14,7 @@ window.LKZ_CATS = [
 ];
 
 window.LKZ_CATALOGO = [
-  {"id": "belen", "c": "navidad", "n": "Belén nórdico", "p": 8, "img": "pg_belen", "real": false, "top": "Navidad", "d": "José, María, el Niño en su pesebre, los tres Reyes con sus regalos, el ángel, el buey, la mula y una oveja, con el establo de tejas y su estrella cometa. Estilo nórdico, con cenefa de corazones. Unos 16 cm de alto."},
+  {"id": "belen", "c": "navidad", "n": "Belén nórdico", "p": 11, "img": "pg_belen", "real": false, "top": "Navidad", "d": "José, María, el Niño en su pesebre, los tres Reyes con sus regalos, el ángel, el buey, la mula y una oveja, con el establo de tejas y su estrella cometa. Estilo nórdico, con cenefa de corazones. Unos 16 cm de alto."},
   {"id": "copos", "c": "navidad", "n": "Copos de nieve (pack de 4)", "p": 3, "img": "pg_copos", "real": false, "d": "Cuatro copos distintos para colgar en el árbol, la ventana o un regalo."},
   {"id": "adorno_nombre", "c": "navidad", "n": "Adorno con nombre", "p": 3, "img": "pg_adornos_nombre", "real": false, "nombre": true, "d": "Adorno para el árbol con el nombre que elijas. Un detalle para cada persona de la familia."},
   {"id": "farolillo", "c": "navidad", "n": "Farolillo de luz", "p": 4, "img": "pg_farolillo", "real": false, "d": "Farolillo decorativo que reparte la luz con un brillo suave. Para vela LED (no incluida)."},
