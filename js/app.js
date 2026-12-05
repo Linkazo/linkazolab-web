@@ -69,13 +69,22 @@
       ni = el("input", { id: pre + "nom-" + p.id, maxlength: String(nmax), placeholder: p.nph || "Escribe el nombre", autocomplete: "off" });
       box.appendChild(el("label", null, [p.nlabel || ("Nombre (máx. " + nmax + " letras)"), ni]));
     }
-    var o = { node: box, vs: vs, cs: cs, ni: ni };
+    var qi = null;
+    if (p.qty) {
+      qi = el("input", { id: pre + "qty-" + p.id, type: "number", min: "1", max: "999", step: "1", value: "1", inputmode: "numeric" });
+      if (from && from.qi) qi.value = from.qi.value;
+      box.appendChild(el("label", null, [p.qty, qi]));
+    }
+    var o = { node: box, vs: vs, cs: cs, ni: ni, qi: qi };
     o.add = function () {
       var name = ni ? clean(ni.value, nmax) : "";
       if (ni && !name) { ni.focus(); toast(p.nombre === true ? "Escribe el nombre que quieres" : p.nombre); return false; }
       var col = [vs ? vs.value : "", cs ? cs.value : ""].filter(Boolean).join(" · ");
-      addToCart(p.id, col, name);
+      var q = 1;
+      if (qi) { q = Math.floor(+qi.value); if (!(q >= 1 && q <= 999)) { qi.focus(); toast("Pon cuántos quieres (de 1 a 999)"); return false; } }
+      addToCart(p.id, col, name, q);
       if (ni) ni.value = "";
+      if (qi) qi.value = "1";
       return true;
     };
     return o;
@@ -107,7 +116,7 @@
 
   /* ---------- Carrito (solo en este navegador) ---------- */
   var KEY = window.LKZ_KEY || "lkz_pedido_v1", cart = [];
-  try { cart = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function (l) { return byId[l.id] && l.q > 0 && l.q < 100; }); } catch (e) { cart = []; }
+  try { cart = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function (l) { return byId[l.id] && l.q > 0 && l.q < 1000; }); } catch (e) { cart = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
   /* Precio sin descuento de cada línea; los packs se aplican sumando TODAS las
      unidades del mismo producto (aunque lleven nombres o colores distintos). */
@@ -124,10 +133,11 @@
   }
   function subtotal() { return cart.reduce(function (s, l) { return s + lineTotal(l); }, 0); }
   function total() { return subtotal() - packs().reduce(function (s, d) { return s + d.save; }, 0); }
-  function addToCart(id, color, name) {
+  function addToCart(id, color, name, n) {
+    n = n || 1;
     var ex = cart.filter(function (l) { return l.id === id && l.color === color && l.name === name; })[0];
-    if (ex) ex.q = Math.min(99, ex.q + 1); else cart.push({ id: id, color: color, name: name, q: 1 });
-    save(); drawCart(); toast("Añadido: " + byId[id].n);
+    if (ex) ex.q = Math.min(999, ex.q + n); else cart.push({ id: id, color: color, name: name, q: n });
+    save(); drawCart(); toast("Añadido: " + (n > 1 ? n + " × " : "") + byId[id].n);
   }
   function drawCart() {
     var n = cart.reduce(function (s, l) { return s + l.q; }, 0);
@@ -139,7 +149,7 @@
       var minus = el("button", { type: "button", "aria-label": "Quitar uno", text: "−" });
       var plus = el("button", { type: "button", "aria-label": "Añadir uno", text: "+" });
       minus.addEventListener("click", function () { l.q--; if (l.q <= 0) cart.splice(i, 1); save(); drawCart(); });
-      plus.addEventListener("click", function () { l.q = Math.min(99, l.q + 1); save(); drawCart(); });
+      plus.addEventListener("click", function () { l.q = Math.min(999, l.q + 1); save(); drawCart(); });
       box.appendChild(el("div", { class: "line" }, [
         el("img", { src: "img/" + p.img + ".jpg", alt: "" }),
         el("div", null, [el("div", { class: "nm", text: p.n }), el("div", { class: "meta", text: (l.color ? l.color + " · " : "") + (l.name ? "«" + l.name + "» · " : "") + eur(lineTotal(l)) })]),
