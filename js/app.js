@@ -200,7 +200,7 @@
     { t: "Busto de piloto", k: "real", d: "Busto con todo el detalle de la cara, la gorra y los parches del mono, sobre peana con nombre y número. Impreso en una pieza en gris plata, listo para la estantería o para pintar.",
       f: [["busto_1", "De frente"], ["busto_2", "Perfil izquierdo"], ["busto_3", "Perfil derecho"], ["busto_4", "Por detrás, con el número"]] },
     { t: "Escudo de fútbol en relieve", k: "real", d: "El escudo de tu equipo con relieve en varias alturas: murciélago, letras, franjas y balón. Para colgar en la pared o poner en la estantería.",
-      f: [["escudo_1", "De frente"], ["escudo_2", "La pieza por detrás"]] },
+      f: [["escudo_1", "De frente"]] },
     { t: "Figura de bloques «rota»", k: "real", d: "Una figura de bloques que parece romperse en pedazos y deja ver su interior. Impresa entera en negro, sobre su peana.",
       f: [["lego_roto_1", "Tres cuartos"], ["lego_roto_2", "De frente"], ["lego_roto_3", "Lado contrario"]] },
     { t: "Figuras pintadas", k: "real", d: "Impresas en un solo color y pintadas después, con sus sombras y detalles. Así queda una pieza con acabado pintado.",
