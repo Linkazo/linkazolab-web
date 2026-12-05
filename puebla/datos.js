@@ -21,12 +21,22 @@
 window.LKZ_KEY = "lkz_puebla_v1";
 
 window.LKZ_CATS = [
+  ["navidad", "Navidad"],
   ["regalo", "Maquetas y regalos"],
   ["detalles", "Detalles"],
   ["penas", "Para peñas"]
 ];
 
 window.LKZ_CATALOGO = [
+  {"id": "bola_iglesia", "c": "navidad", "n": "Bola de Navidad de la iglesia", "p": 2, "img": "bola_iglesia", "real": false, "top": "Novedad", "m": "8 cm · como un posavasos",
+   "cols": ["Cian y blanco", "Negro y blanco", "Azul bebé y blanco", "Rosa y blanco", "Todo blanco", "Todo gris"],
+   "d": "La iglesia nevada con su torre, la campana y la cúpula, bajo las estrellas, y «La Puebla · Navidad 2026». El fondo sale del color que elijas y el relieve en blanco. Con anilla para colgarla en el árbol."},
+  {"id": "bola_sabina", "c": "navidad", "n": "Bola de Navidad de la sabina", "p": 2, "img": "bola_sabina", "real": false, "top": "Novedad", "m": "8 cm · como un posavasos",
+   "cols": ["Cian y blanco", "Negro y blanco", "Azul bebé y blanco", "Rosa y blanco", "Todo blanco", "Todo gris"],
+   "d": "La sabina milenaria de Las Blancas nevada, con la sierra detrás, estrellas y copos, y «La Puebla · Navidad 2026». El fondo sale del color que elijas y el relieve en blanco. Con anilla para colgarla en el árbol."},
+  {"id": "bola_calderon", "c": "navidad", "n": "Bola de Navidad del Calderón", "p": 2, "img": "bola_calderon", "real": false, "top": "Novedad", "m": "8 cm · como un posavasos",
+   "cols": ["Cian y blanco", "Negro y blanco", "Azul bebé y blanco", "Rosa y blanco", "Todo blanco", "Todo gris"],
+   "d": "El Calderón nevado con su pilón y «1.838 m», el pueblo con la torre a sus pies, la luna y las estrellas, y «La Puebla · Navidad 2026». El fondo sale del color que elijas y el relieve en blanco. Con anilla para colgarla en el árbol."},
   {"id": "grande", "c": "regalo", "n": "Maqueta grande de la plaza", "p": 20, "img": "maqueta", "real": false, "top": "Pieza de exposición", "m": "23,5 × 20,9 cm · como un folio doblado",
    "d": "La plaza con todo detalle: balcones, tejados, la iglesia con su piedra, la torre con su campana, la cúpula de teja y el empedrado. Va en caja con papel de seda."},
   {"id": "mini", "c": "regalo", "n": "Maqueta mini de la plaza", "p": 8, "img": "maqueta_mini", "real": false, "top": "El regalo perfecto", "m": "11,8 × 10,5 cm · cabe en la palma de la mano",
