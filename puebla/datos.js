@@ -52,10 +52,10 @@ window.LKZ_CATALOGO = [
    "d": "La iglesia de San Miguel en relieve con la piedra de las paredes, la torre, la portada y la sierra detrás. Con agujero para colgarla."},
   {"id": "sabina_p", "c": "detalles", "n": "Sabina pequeña", "p": 5, "img": "sabina", "real": false, "m": "5,7 cm de alto",
    "d": "La misma sabina milenaria en pequeño, con «Las Blancas» delante y «Bosque del Año 2026» detrás."},
-  {"id": "pena_llavero", "c": "penas", "n": "Llavero de peña", "p": 1, "img": "penas", "real": false, "top": "Por unidad", "m": "3,8 × 6,3 cm",
+  {"id": "pena_llavero", "c": "penas", "n": "Llavero de peña", "p": 1.5, "img": "penas", "real": false, "top": "Por unidad", "m": "3,8 × 6,3 cm",
    "nombre": "Escribe el nombre de la peña", "nmax": 40, "nlabel": "Nombre de la peña y año", "nph": "Ej.: Peña Los Tranquis 2027",
    "d": "Con el nombre de la peña y el año de las fiestas, en el color de la peña. Pon cuántos queréis en el pedido."},
-  {"id": "pena_chapa", "c": "penas", "n": "Chapa de peña", "p": 0.5, "img": "pena", "real": false, "top": "Por unidad", "m": "4 × 4 cm · con imperdible",
+  {"id": "pena_chapa", "c": "penas", "n": "Chapa de peña", "p": 1, "img": "pena", "real": false, "top": "Por unidad", "m": "4 × 4 cm · con imperdible",
    "nombre": "Escribe el nombre de la peña", "nmax": 40, "nlabel": "Nombre de la peña y año", "nph": "Ej.: Peña Los Tranquis 2027",
    "d": "El mismo diseño en chapa redonda para llevar puesta en fiestas."}
 ];
