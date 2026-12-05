@@ -47,7 +47,7 @@ p{margin:0}
 .xmas b{color:var(--green)}
 
 /* Portada */
-.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero{padding:56px 16px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(30px,6vw,56px);font-weight:900}
 .hero h1 .g{color:var(--green)}
 .hero h1 .c{color:var(--cyan)}
@@ -235,3 +235,6 @@ footer a.inl{display:inline;padding:0}
 .mt0{margin:0}
 .disc{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--green);padding:4px 0}
 .hero-img figcaption a{color:var(--cyan)}
+.card .bd p.meas{color:var(--cyan);font-size:12.5px;letter-spacing:.02em}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.faqimg{margin-top:12px;border-radius:var(--r);max-width:520px}

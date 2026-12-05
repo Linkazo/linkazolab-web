@@ -3,338 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Recuerdos de Puebla de San Miguel</title>
-<meta name="description" content="Recuerdos de Puebla de San Miguel impresos en 3D: maquetas de la plaza, llaveros, imanes, placas, la sabina de Las Blancas y más. Pídelos por WhatsApp y los pagas al recoger.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
+<title>Recuerdos de Puebla de San Miguel · Linkazo Lab</title>
+<meta name="description" content="Maquetas de la plaza, la sabina de Las Blancas, llaveros, imanes y placas de Puebla de San Miguel, impresos en 3D. Pide por WhatsApp.">
+<meta name="theme-color" content="#0b0d14">
 <meta property="og:title" content="Recuerdos de Puebla de San Miguel">
-<meta property="og:description" content="La plaza, la iglesia, el sabinar de Las Blancas y el Calderón, impresos en 3D. Pídelos por WhatsApp.">
-<meta property="og:image" content="https://linkazo.github.io/linkazolab-web/puebla/img/maqueta_real.jpg">
+<meta property="og:description" content="La plaza, la iglesia, la sabina de Las Blancas y el Calderón, impresos en 3D. Pide por WhatsApp.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2a5b8c">
-<style>
-:root{
-  --bg:#eef0ec;--paper:#fff;--ink:#1f2629;--muted:#5d676b;--line:#d5d9d2;
-  --az:#2a5b8c;--az-soft:#dfe8f2;--sab:#3f6b4a;--sab-soft:#e3ece4;
-  --tag:#f6e7b8;--tag-ink:#4a3a12;--wa:#1d8a4f;--wa-ink:#fff;--piedra:#b8a27c;
-  --fd:Georgia,"Times New Roman",serif;--fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.55}
-img{max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 130px;display:flex;flex-direction:column;gap:56px}
-h1,h2,h3{font-family:var(--fd);font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(27px,4vw,38px)}h3{font-size:21px}
-p{margin:0;max-width:64ch}
-.muted{color:var(--muted)}
-.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--az)}
-button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-.tiles{display:flex;gap:4px}.tiles i{width:18px;height:18px;background:var(--az);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.85}.tiles i:nth-child(even){opacity:.4}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
-.hero-txt{display:flex;flex-direction:column;gap:18px;min-width:0}
-.hero-txt>p{font-size:19px;color:var(--muted)}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-figure{margin:0}
-.hero-fig{position:relative}
-.hero-fig img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
-.hero-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}
-.hero-fig .real{position:absolute;left:12px;top:12px;background:var(--sab);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none;min-height:46px}
-.btn-wa{background:var(--wa);color:var(--wa-ink)}
-.btn-gh{background:transparent;color:var(--az);border:2px solid var(--az)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--muted)}.facts b{color:var(--ink)}
-.tag{display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--tag);color:var(--tag-ink);padding:8px 14px 8px 22px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);font-family:var(--fd);line-height:1;position:relative}
-.tag::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--bg)}
-.tag .eur{font-size:28px}.tag small{font-family:var(--fb);font-size:12px;font-weight:600;margin-top:4px;opacity:.85}
-.sec{display:flex;flex-direction:column;gap:20px}
-.sec-head{display:flex;flex-direction:column;gap:8px}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.card .ph{position:relative;background:#e9ebe6;border-bottom:1px solid var(--line)}
-.card .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
-.card .ph .tag{position:absolute;left:12px;top:12px}
-.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card p{font-size:15.5px;color:var(--muted)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
-.opt{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
-.opt select{padding:8px 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px}
-.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
-.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
-.step button{width:42px;height:42px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--az)}
-.step output{min-width:30px;text-align:center;font-weight:700}
-.add{white-space:nowrap;background:var(--az);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:42px}
-.pill{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sab-soft);color:var(--sab)}
-.band{background:var(--paper);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:28px;align-items:center}
-.band img{width:100%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
-.penas{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:n}
-.how div{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--az);padding-top:14px}
-.how div::before{counter-increment:n;content:counter(n);font-family:var(--fd);font-size:40px;color:var(--piedra);line-height:1}
-.how p{font-size:16px;color:var(--muted)}
-.order{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
-.line .q{font-family:ui-monospace,monospace;font-size:14px;color:var(--muted)}
-.line button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:20px;width:36px;height:36px}
-.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fd);font-size:28px}
-.small{font-size:14px;color:var(--muted)}
-.empty{padding:18px;border:1px dashed var(--line);color:var(--muted);text-align:center}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
-label.f input,label.f textarea{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400}
-textarea{min-height:76px;resize:vertical}
-.phone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.phone .num{font-family:ui-monospace,monospace;font-size:21px;user-select:all}
-pre.msg{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:13px;background:var(--bg);border:1px solid var(--line);padding:12px;margin:0;max-height:260px;overflow:auto}
-.status{font-size:14px;color:var(--sab);min-height:1.4em}
-.care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.care ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
-details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
-details+details{margin-top:8px}
-summary{cursor:pointer;font-weight:700}
-details p{margin-top:8px;color:var(--muted)}
-details img{display:block;width:100%;max-width:560px;margin-top:10px;border-radius:6px;cursor:zoom-in}
-footer{text-align:center;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:6px;align-items:center}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.bar b{font-family:var(--fd);font-weight:400;font-size:22px}
-.bar .txt{display:flex;flex-direction:column;line-height:1.2}
-#lb{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;background:rgba(10,12,14,.96);color:#f1f1ef}
-#lb.on{display:flex}
-#lb .st{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px}
-#lb .st img{max-width:100%;max-height:100%;border-radius:4px;cursor:zoom-in}
-#lb .st.z{align-items:flex-start;justify-content:flex-start}
-#lb .st.z img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
-#lb p{margin:0 auto;padding:10px 60px 16px;text-align:center;font-size:15px}
-#lb .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer}
-@media (max-width:960px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.hero,.band,.order,.penas,.care{grid-template-columns:1fr}.how{grid-template-columns:1fr}.shelf{grid-template-columns:1fr}.band{padding:20px}}
-</style>
+<meta property="og:image" content="https://linkazo.github.io/linkazolab-web/puebla/img/maqueta_real.jpg">
+<meta property="og:url" content="https://linkazo.github.io/linkazolab-web/puebla/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/estilos.css?v=20261205a">
 </head>
 <body>
-<div class="wrap">
-  <section class="hero">
-    <div class="hero-txt">
-      <div class="eyebrow">Recuerdos hechos para La Puebla</div>
-      <h1>Recuerdos de Puebla de San Miguel</h1>
-      <p>La iglesia de San Miguel y su plaza, el sabinar de Las Blancas (Bosque del Año 2026) y el Calderón, el techo de la Comunitat. Dibujados a partir de fotos, planos y mapas reales e impresos en 3D. Para tu casa, para regalar o para llevar en las llaves.</p>
-      <div class="cta"><a class="btn btn-gh" href="#catalogo">Ver los recuerdos</a><a class="btn btn-wa" href="#cesta">Hacer mi pedido</a></div>
-      <div class="facts"><span>Se paga <b>al recoger</b> (efectivo o Bizum)</span><span>Hecho <b>por encargo</b>, en unos días</span><span>Pedidos por <b>WhatsApp</b></span></div>
-      <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <figure class="hero-fig"><img src="img/maqueta_real.jpg" alt="Maqueta grande de la plaza de Puebla de San Miguel, impresa en negro (foto real)" width="2000" height="1406"><span class="real">Foto real</span><figcaption>La maqueta grande de la plaza recién impresa, en negro. También se hace en gris, blanco o con la iglesia en otro color.</figcaption></figure>
-  </section>
+<a class="sr" href="#tienda">Saltar a los recuerdos</a>
+<div class="xmas" id="aviso" hidden></div>
 
-  <section class="sec" id="catalogo">
-    <div class="sec-head">
-      <div class="eyebrow">Por encargo</div>
-      <h2>Lo que te hacemos</h2>
-      <p class="muted">Cada pieza se imprime cuando la pides. Toca una foto para verla en grande.</p>
-    </div>
-    <div class="shelf" id="shelf-encargo"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head">
-      <div class="eyebrow">Detalles</div>
-      <h2>Para regalar o llevarte uno de cada</h2>
-      <p class="muted">Llaveros, imanes, marcapáginas, placas y la sabina pequeña.</p>
-    </div>
-    <div class="shelf" id="shelf-pequeno"></div>
-  </section>
-
-  <section class="band" id="penas">
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="eyebrow">Para peñas</div>
-      <h2>Llaveros y chapas con el nombre de tu peña</h2>
-      <p class="muted">Con el nombre de la peña y el año de las fiestas, por ejemplo «Peña Lo Mejor De Cada Casa · Fiestas 2027», en el color que queráis. Añadid cuántos queréis aquí abajo y poned el nombre y el color en el pedido.</p>
-    </div>
-    <img src="img/pena.jpg" alt="Llavero y chapa de peña" loading="lazy">
-    <div class="shelf penas" id="shelf-pena"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><div class="eyebrow">Así se pide</div><h2>Tres pasos</h2></div>
-    <div class="how">
-      <div><h3>Elige</h3><p>Añade a tu pedido lo que quieras y cuántos. El total se va sumando solo.</p></div>
-      <div><h3>Escríbenos</h3><p>Pulsa «Pedir por WhatsApp»: se abre el mensaje con tu pedido ya escrito. Solo tienes que enviarlo.</p></div>
-      <div><h3>Recógelo</h3><p>Te decimos cuándo está listo (normalmente en unos días) y lo pagas al recogerlo.</p></div>
-    </div>
-  </section>
-
-  <section class="order" id="cesta">
-    <div class="panel">
-      <h2>Tu pedido</h2>
-      <div id="lines"></div>
-      <div class="total"><span>Total</span><span id="tot">0 €</span></div>
-      <div class="small" id="plazo"></div>
-      <label class="f">Tu nombre<input id="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Por ejemplo, María de la casa del horno"></label>
-      <label class="f">Algo más (color, nombre de la peña, para cuándo lo quieres…)<textarea id="nota" maxlength="500" placeholder="Por ejemplo: la maqueta en gris y blanco, para Navidad"></textarea></label>
-    </div>
-    <div class="panel">
-      <h2>Envíalo por WhatsApp</h2>
-      <p class="muted" style="font-size:16px">El botón abre WhatsApp con este mensaje. Si no se abre, cópialo y mándalo a este número:</p>
-      <div class="phone"><span class="num" id="num"></span><button class="btn btn-gh" id="copynum" type="button" style="min-height:40px;padding:8px 16px">Copiar número</button></div>
-      <pre class="msg" id="msg"></pre>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-wa" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-        <button class="btn btn-gh" id="copymsg" type="button">Copiar mensaje</button>
-      </div>
-      <div class="status" id="status" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><div class="eyebrow">Cómo se hace</div><h2>Del ordenador a tu mano</h2></div>
-    <div class="how">
-      <div><h3>Se dibuja en el ordenador</h3><p>Con fotos actuales de la plaza y los planos del Catastro se dibuja la iglesia en 3D: la torre, la cúpula, la puerta, hasta las piedras de las paredes.</p></div>
-      <div><h3>La impresora la fabrica</h3><p>Una impresora 3D funde un hilo de plástico y lo coloca capa a capa, cada una más fina que un papel. Un llavero tarda unos 20 minutos; la maqueta grande, unas 11 horas.</p></div>
-      <div><h3>Se repasa y se embolsa</h3><p>Cada pieza se revisa a mano, se limpia y se guarda en su bolsa o caja, lista para regalar.</p></div>
-    </div>
-  </section>
-
-  <section class="band care" style="align-items:start">
-    <div><h3>¿De qué está hecho?</h3><p class="muted" style="margin-top:8px">De PLA, un plástico que se fabrica a partir de plantas como el maíz. Es ligero, aguanta los golpes normales y no huele.</p></div>
-    <div><h3>Cómo cuidarlo</h3><ul>
-      <li>No lo dejes al sol fuerte ni dentro del coche en verano: con mucho calor se puede deformar.</li>
-      <li>Límpialo con un paño seco o un pincel. Nada de lavavajillas.</li>
-      <li>Los posavasos son para bebidas frías.</li>
-      <li>No es un juguete para niños pequeños: tiene piezas finas.</li></ul></div>
-  </section>
-
-  <section class="sec">
-    <h2>Preguntas</h2>
-    <div>
-      <details><summary>¿Cuánto tarda?</summary><p>Se hace cuando lo pides. Lo pequeño suele estar en 2 o 3 días y la maqueta grande en unos 4 o 5. Al recibir tu mensaje te decimos el día exacto.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Al recogerlo, en efectivo o por Bizum.</p></details>
-      <details><summary>¿Viene en colores?</summary><p>La foto de arriba es real; las de cada producto están hechas a partir del diseño en 3D y sus colores son un ejemplo. Se hace en un color o con el relieve en otro, por ejemplo la base gris y la iglesia blanca. Dinos el color en el pedido y te contamos qué hay.</p></details>
-      <details><summary>¿Se puede personalizar?</summary><p>Sí: un nombre o una fecha en la placa («Familia Azcutia», «Fiestas 2027»), o el nombre de tu peña en llaveros y chapas. Escríbelo en el pedido.</p></details>
-      <details><summary>¿Es frágil?</summary><p>Aguanta bien el uso normal. Las torres y chimeneas de las maquetas y las ramas de la sabina son finas, así que mejor en una estantería que donde se pueda caer.</p></details>
-      <details><summary>¿El abrebotellas abre de verdad?</summary><p>Sí, para las chapas de cerveza y refresco normales. Lleva una pieza de acero que es la que levanta la chapa, así que no se gasta. Pon la cara de las letras hacia la botella, mete el borde del acero por debajo de la chapa y sube el mango. En la otra punta tiene una cuña para la anilla de las latas.</p><img src="img/abre_uso.jpg" alt="Cómo se usa el abrebotellas" loading="lazy"></details>
-    </div>
-  </section>
-
-  <footer>
-    <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <span>Diseñado e impreso para Puebla de San Miguel · Rincón de Ademuz (Valencia)</span>
-    <span>Pedidos por WhatsApp al <b id="num2"></b></span>
-  </footer>
-</div>
-
-<div class="bar">
-  <div class="bar-in">
-    <span class="txt"><span class="small" id="bar-n">Tu pedido está vacío</span><b id="bar-t">0 €</b></span>
-    <a class="btn btn-wa" href="#cesta">Ver mi pedido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Recuerdos de Puebla de San Miguel, inicio"><img src="../img/logo.svg" alt="" width="36" height="36"><span><span class="g">LINKAZO</span> <span class="c">LAB</span></span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#tienda">Recuerdos</a>
+      <a href="#idea">Personalizados</a>
+      <a href="#como">Cómo pedir</a>
+      <a href="#faq">Dudas</a>
+      <a href="https://linkazo.github.io/linkazolab-web/" target="_blank" rel="noopener">Linkazo Lab ↗</a>
+    </nav>
+    <button class="cartbtn" id="openCart" aria-haspopup="dialog">Pedido <span class="n" id="cartCount">0</span></button>
   </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div>
+      <span class="kicker">Puebla de San Miguel · Rincón de Ademuz</span>
+      <h1 class="mt12"><span class="g">Tu pueblo,</span><br><span class="c">en 3D.</span></h1>
+      <p class="lead">La iglesia de San Miguel y su plaza, la sabina de Las Blancas (Bosque del Año 2026) y el Calderón, el techo de la Comunitat. Dibujados a partir de fotos, planos y mapas reales e impresos en 3D. Para tu casa, para regalar o para llevar en las llaves.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#tienda">Ver los recuerdos</a>
+        <a class="btn sec" href="#idea">Con tu nombre o tu peña</a>
+      </div>
+      <div class="badges"><span>Hecho por encargo</span><span>Pedido por WhatsApp</span><span>Se paga al recoger</span></div>
+    </div>
+    <figure class="hero-img mt0" data-zoom><img src="img/maqueta_real.jpg" alt="Maqueta grande de la plaza de Puebla de San Miguel impresa en 3D en negro (foto real)" width="2000" height="1406" data-info-t="Maqueta grande de la plaza" data-info-d="Recién salida de la impresora, en negro. También se hace en gris, en blanco o con la iglesia en otro color. Mírala en la lista de recuerdos para pedirla."><figcaption><b>Foto real</b> · La maqueta grande de la plaza recién impresa, en negro. También se hace en gris, en blanco o con la iglesia en otro color.</figcaption></figure>
+  </div>
+
+  <!-- RECUERDOS -->
+  <section class="blk" id="tienda">
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Recuerdos del pueblo</span>
+        <h2>Elige el tuyo</h2>
+        <p>Añade al pedido lo que quieras y envíalo por WhatsApp. Te confirmamos el total y el día de entrega antes de pagar nada. Toca una foto para verla en grande.</p>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por tipo"></div>
+      <div class="grid" id="grid" data-zoom></div>
+      <p class="note">Las imágenes marcadas como «Diseño» son del modelo en 3D antes de imprimir: la pieza real puede variar un poco de color y acabado.</p>
+    </div>
+  </section>
+
+  <!-- PERSONALIZADOS -->
+  <section class="blk" id="idea">
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Algo especial</span>
+        <h2>Con tu nombre, tu peña o tu idea</h2>
+        <p>Escríbenos por WhatsApp y te decimos si se puede, cuánto cuesta y para cuándo. Sin compromiso.</p>
+      </div>
+      <div class="ideas">
+        <div class="ex"><b>Con un nombre o una fecha</b><p>En la placa o la maqueta: «Familia Azcutia», «Fiestas 2027», una boda o un cumpleaños.</p><p class="mt10"><a class="btn sec" id="waNombre" href="#">Pedirlo</a></p></div>
+        <div class="ex"><b>Para tu peña</b><p>Llaveros y chapas con el nombre de la peña y el año, en vuestro color. Precio por unidad.</p><p class="mt10"><a class="btn sec" id="waPena" href="#">Pedirlo</a></p></div>
+        <div class="ex"><b>Otra idea del pueblo</b><p>Otro rincón, la fuente, la ermita, algo para la comisión o un comercio. Cuéntanoslo.</p><p class="mt10"><a class="btn sec" id="waOtro" href="#">Contarla</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL -->
+  <section class="blk" id="trabajos">
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Hecho en el taller</span>
+        <h2>Así queda impresa</h2>
+        <p>Fotos reales de piezas ya impresas. Iremos subiendo más.</p>
+      </div>
+      <div class="works" id="works" data-zoom></div>
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIR -->
+  <section class="blk" id="como">
+    <div class="wrap">
+      <div class="blk-h"><span class="kicker">Así de fácil</span><h2>Cómo pedir</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Elige</h3><p>Añade los recuerdos al pedido. Elige el diseño y el color y, si es de peña, escribe el nombre.</p></div>
+        <div class="step"><h3>Envía por WhatsApp</h3><p>Se abre WhatsApp con el pedido ya escrito. Solo tienes que pulsar enviar.</p></div>
+        <div class="step"><h3>Te confirmamos</h3><p>Te respondemos con el total y el día en que está listo. Se hace cuando lo pides.</p></div>
+        <div class="step"><h3>Recoge y paga</h3><p>Lo pagas al recogerlo, en efectivo o por Bizum. También lo enviamos a casa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINKAZO LAB -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="town">
+        <div>
+          <span class="kicker">¿Quieres ver más?</span>
+          <h2 class="mt10">La tienda de Linkazo Lab</h2>
+          <p class="muted mt12">Esta página es solo de Puebla de San Miguel. En la web de Linkazo Lab tienes más regalos: Navidad, figuras articuladas, antiestrés, llaveros con nombre y encargos a medida.</p>
+        </div>
+        <div><a class="btn pri" href="https://linkazo.github.io/linkazolab-web/" target="_blank" rel="noopener">Ir a Linkazo Lab ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUDAS -->
+  <section class="blk" id="faq">
+    <div class="wrap">
+      <div class="blk-h"><span class="kicker">Dudas</span><h2>Preguntas frecuentes</h2></div>
+      <details><summary>¿Cuánto tarda?</summary><p>Se hace cuando lo pides. Lo pequeño suele estar en 2 o 3 días y la maqueta grande en unos 4 o 5. Al recibir tu mensaje te decimos el día exacto.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Al recogerlo, en efectivo o por Bizum. Si te lo enviamos a casa, por Bizum antes de enviarlo.</p></details>
+      <details><summary>¿Puedo elegir el color?</summary><p>Sí, al añadir cada pieza. Se hace en un color o con el relieve en otro, por ejemplo la base gris y la iglesia blanca: dínoslo en las notas del pedido.</p></details>
+      <details><summary>¿De qué está hecho?</summary><p>De PLA, un plástico que se fabrica a partir de plantas como el maíz. Es ligero, aguanta los golpes normales y no huele. No lo dejes al sol fuerte ni dentro del coche en verano, límpialo con un paño seco y usa los posavasos solo para bebidas frías. No es un juguete para niños pequeños: tiene piezas finas.</p></details>
+      <details><summary>¿Es frágil?</summary><p>Aguanta bien el uso normal. Las torres y chimeneas de las maquetas y las ramas de la sabina son finas, así que mejor en una estantería que donde se pueda caer.</p></details>
+      <details><summary>¿El abrebotellas abre de verdad?</summary><p>Sí, para las chapas de cerveza y refresco normales. Lleva una pieza de acero que es la que levanta la chapa, así que no se gasta. Pon la cara de las letras hacia la botella, mete el borde del acero por debajo de la chapa y sube el mango. En la otra punta tiene una cuña para la anilla de las latas.</p><img class="faqimg" src="img/abre_uso.jpg" alt="Cómo se usa el abrebotellas" loading="lazy"></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#inicio"><img src="../img/logo.svg" alt="" width="32" height="32"><span><span class="g">LINKAZO</span> <span class="c">LAB</span></span></a>
+        <p class="mt10">Recuerdos de Puebla de San Miguel<br>impresos en 3D.</p>
+      </div>
+      <div><h3>Contacto</h3><a href="#" id="waFoot">WhatsApp</a></div>
+      <div><h3>Linkazo Lab</h3><a href="https://linkazo.github.io/linkazolab-web/" target="_blank" rel="noopener">Ver toda la tienda ↗</a></div>
+      <div><h3>Legal</h3><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../condiciones.html">Condiciones de venta y envío</a></div>
+    </div>
+    <p class="legal-copy">© <span id="yr"></span> Linkazo Lab. Esta web no usa cookies ni guarda tus datos: tu pedido solo se guarda en tu propio navegador hasta que lo envías.</p>
+  </div>
+</footer>
+
+<!-- Pedido -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <header><h2 id="cartTitle" class="h18">Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">✕</button></header>
+  <div class="body">
+    <div id="lines"></div>
+    <div id="discounts"></div>
+    <div class="tot" id="totRow"><span>Total</span><span id="tot">0,00 €</span></div>
+    <form class="form" id="orderForm" novalidate>
+      <label>Nombre<input id="oNombre" maxlength="60" autocomplete="name" required></label>
+      <label>Entrega
+        <select id="oEntrega"><option value="mano" data-msg="en mano (dime dónde y cuándo)">En mano (te decimos dónde y cuándo)</option><option value="recogida" data-msg="recogida en mano en Valencia">Recogida en Valencia</option><option value="envio">Envío a domicilio (te decimos el coste)</option></select>
+      </label>
+      <div id="envioFields" hidden class="form">
+        <label>Dirección<input id="oDir" maxlength="120" autocomplete="street-address"></label>
+        <div class="two">
+          <label>Código postal<input id="oCP" maxlength="5" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>Población<input id="oPob" maxlength="60" autocomplete="address-level2"></label>
+        </div>
+        <label>Provincia<input id="oProv" maxlength="40" autocomplete="address-level1"></label>
+      </div>
+      <label>Pago
+        <select id="oPago"><option>Bizum</option><option>Efectivo al recoger</option></select>
+      </label>
+      <label><span>Notas <span class="opt">(opcional)</span></span><textarea id="oNotas" maxlength="500" placeholder="Para cuándo lo quieres, colores, si es para regalo…"></textarea></label>
+      <label class="chk"><input type="checkbox" id="oOk"> <span>Acepto las <a href="../condiciones.html" target="_blank" rel="noopener">condiciones de venta</a> y la <a href="../privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+      <p class="err" id="oErr" role="alert"></p>
+    </form>
+  </div>
+  <footer>
+    <button class="btn wa" id="sendOrder">Enviar pedido por WhatsApp</button>
+    <p class="muted fs13 center">No pagas nada ahora. Se paga al recoger.</p>
+  </footer>
+</aside>
+
+<!-- Visor -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="lbst" id="lbst">
+    <img id="lbimg" alt="">
+    <button class="p" id="lbp" aria-label="Foto anterior">‹</button>
+    <button class="n" id="lbn" aria-label="Foto siguiente">›</button>
+    <div class="lbz"><button id="lbout" aria-label="Alejar">−</button><button id="lbin" aria-label="Acercar">+</button></div>
+    <p class="lbh">Pellizca, usa la rueda o haz doble toque para hacer zoom</p>
+  </div>
+  <aside class="lbinfo" id="lbinfo" aria-live="polite"></aside>
+  <button class="x" id="lbx" aria-label="Cerrar">✕</button>
 </div>
+<div class="toast" id="toast" role="status" hidden></div>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button type="button" class="x" aria-label="Cerrar">×</button>
-  <div class="st"><img alt=""></div>
-  <p></p>
-</div>
-
-<script>
-var PHONE = "34633563555";
-// precio de venta al público; h = horas de impresora por unidad (para el plazo)
-var PRODUCTS = [
- {id:"grande", g:"encargo", name:"Maqueta grande de la plaza", img:"maqueta", price:22, h:11.3, cm:[23.5,20.9], comp:"como un folio doblado",
-  text:"La plaza con todo detalle: balcones, tejados, la iglesia con su piedra, la torre con su campana, la cúpula de teja, el árbol y el empedrado. Va en caja con papel de seda.", pill:"Pieza de exposición"},
- {id:"mini", g:"encargo", name:"Maqueta mini de la plaza", img:"maqueta_mini", price:9, h:2.74, cm:[11.8,10.5], comp:"cabe en la palma de la mano",
-  text:"La plaza entera en pequeño: la iglesia, el ayuntamiento, las casas y el árbol de la plaza. En caja kraft.", pill:"El regalo perfecto"},
- {id:"mapa", g:"encargo", name:"Mapa en relieve del término", img:"mapa", price:9, h:2.18, cm:[12,12], comp:"como un posavasos grande",
-  text:"Las montañas del término en 3D con el pueblo, Las Blancas y el Calderón (1.838 m) marcados.", pill:"Para la estantería"},
- {id:"sabina", g:"encargo", name:"Sabina milenaria", img:"sabina", price:9, h:4.62, cm:[5.4,7.6], comp:"7,6 cm de alto",
-  text:"Una sabina de Las Blancas con el tronco retorcido, las raíces sobre la roca y la copa en mechones, sobre su peana con «Las Blancas · Bosque del Año 2026».", pill:"Bosque del Año 2026"},
- {id:"posavasos", g:"encargo", name:"Posavasos, juego de 4", img:"posavasos", price:8, h:2.82, cm:[9.5,9.5], comp:"cada uno, como un CD pequeño",
-  text:"Cuatro posavasos: la iglesia, la sabina, la plaza de San Miguel y el nombre del pueblo. En caja. Para bebidas frías.", pill:"Para casa"},
- {id:"abre", g:"encargo", name:"Abrebotellas y abrelatas", img:"abrebotellas", price:3.5, h:0.42, cm:[9,3.5], comp:"como un mechero alargado",
-  text:"Con «Puebla de San Miguel» y la torre. Lleva una pieza de acero que abre las chapas sin gastarse y una punta para la anilla de las latas.", pill:"Para las fiestas"},
- {id:"llavero", g:"pequeno", name:"Llavero de la iglesia", img:"llavero", price:3, h:0.37, cm:[3.8,7.1], comp:"como una caja de cerillas",
-  text:"La iglesia tal como es: la torre con su cruz, la portada con la reja y la cúpula de teja, piedra a piedra. Con el nombre del pueblo.", pill:"El más vendido"},
- {id:"iman", g:"pequeno", name:"Imán para la nevera", img:"imanes", price:3, h:0.29, cm:[5,3.8], comp:"como una caja de cerillas",
-  opts:["La iglesia","La sabina","El Calderón · 1.838 m"],
-  text:"Tres diseños: la iglesia, la sabina de Las Blancas y la cima del Calderón con su pilón geodésico. Con imán fuerte detrás.", pill:"Tres diseños"},
- {id:"marca", g:"pequeno", name:"Marcapáginas", img:"marcapaginas", price:2.5, h:0.39, cm:[3.5,15], comp:"como un boli",
-  opts:["La torre","La sabina"], text:"Con la torre de la iglesia o con la sabina, el nombre del pueblo y su borla.", pill:"Detalle"},
- {id:"placa_sab", g:"pequeno", name:"Placa del Sabinar de Las Blancas", img:"placa_sabinar", price:5, h:0.9, cm:[10,7], comp:"como una tarjeta grande",
-  text:"La sabina milenaria con la sierra al fondo y el sello del Bosque del Año 2026. Para colgar.", pill:"Bosque del Año 2026"},
- {id:"placa", g:"pequeno", name:"Placa de la iglesia en relieve", img:"placa", price:7, h:1.94, cm:[14,11], comp:"como una postal",
-  text:"La iglesia de San Miguel en relieve con la piedra de las paredes, la torre, la portada y la sierra detrás. Con agujero para colgarla.", pill:"Para colgar"},
- {id:"sabina_p", g:"pequeno", name:"Sabina pequeña", img:"sabina", price:7, h:2.45, cm:[3.9,5.7], comp:"5,7 cm de alto",
-  text:"La misma sabina milenaria en pequeño, con «Las Blancas» delante y «Bosque del Año 2026» detrás.", pill:"Para regalar"},
- {id:"pena_llavero", g:"pena", name:"Llavero de peña", img:"penas", price:2, h:0.26, cm:[3.8,6.3], comp:"llavero",
-  text:"Con el nombre de la peña y el año, en el color de la peña.", pill:"Por unidad"},
- {id:"pena_chapa", g:"pena", name:"Chapa de peña", img:"penas", price:1, h:0.16, cm:[4,4], comp:"chapa con imperdible",
-  text:"El mismo diseño en chapa redonda para llevar puesta en fiestas.", pill:"Por unidad"}
-];
-var $ = function(id){ return document.getElementById(id); };
-function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function eur(v){ return (Math.round(v*100)/100).toLocaleString("es-ES",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €"; }
-var CART = {};
-try{ var sv=JSON.parse(localStorage.getItem("puebla_cesta")||"null"); if(sv&&typeof sv==="object") CART=sv; }catch(e){}
-try{ $("nombre").value=localStorage.getItem("puebla_nombre")||""; $("nota").value=localStorage.getItem("puebla_nota")||""; }catch(e){}
-function save(){ try{ localStorage.setItem("puebla_cesta",JSON.stringify(CART)); }catch(e){} }
-
-function card(p){
-  var opts = p.opts ? '<label class="opt">Diseño<select id="o_'+p.id+'">'+p.opts.map(function(o){return "<option>"+esc(o)+"</option>";}).join("")+"</select></label>" : "";
-  return '<article class="card"><div class="ph"><img src="img/'+p.img+'.jpg" alt="'+esc(p.name)+'" loading="lazy"><span class="tag"><span class="eur">'+eur(p.price)+"</span>"+(p.g==="pena"?"<small>por unidad</small>":"")+"</span></div>"+
-   '<div class="in"><h3>'+esc(p.name)+'</h3><div class="meta"><span>'+p.cm[0].toLocaleString("es-ES")+" × "+p.cm[1].toLocaleString("es-ES")+" cm</span><span>"+esc(p.comp)+"</span></div>"+
-   "<p>"+esc(p.text)+'</p><span class="pill">'+esc(p.pill)+"</span>"+opts+
-   '<div class="buy"><div class="step"><button type="button" data-d="-1" data-id="'+p.id+'" aria-label="Quitar uno">−</button><output id="q_'+p.id+'">1</output><button type="button" data-d="1" data-id="'+p.id+'" aria-label="Añadir uno">+</button></div><button class="add" type="button" data-add="'+p.id+'">Añadir</button></div></div></article>';
-}
-["encargo","pequeno","pena"].forEach(function(g){ $("shelf-"+g).innerHTML = PRODUCTS.filter(function(p){return p.g===g;}).map(card).join(""); });
-
-var PICK = {};
-document.addEventListener("click",function(e){
-  var st=e.target.closest("[data-d]");
-  if(st){ var id=st.dataset.id; PICK[id]=Math.max(1,(PICK[id]||1)+(+st.dataset.d)); $("q_"+id).textContent=PICK[id]; return; }
-  var ad=e.target.closest("[data-add]");
-  if(ad){ var id2=ad.dataset.add, p=PRODUCTS.find(function(x){return x.id===id2;}); var o=p.opts?$("o_"+id2).value:""; var k=id2+"|"+o;
-    CART[k]=(CART[k]||0)+(PICK[id2]||1); PICK[id2]=1; $("q_"+id2).textContent=1; save(); render();
-    ad.textContent="Añadido ✓"; setTimeout(function(){ ad.textContent="Añadir"; },1200); return; }
-  var rm=e.target.closest("[data-rm]");
-  if(rm){ var k2=rm.dataset.rm; CART[k2]=(CART[k2]||0)+(+rm.dataset.v); if(CART[k2]<=0) delete CART[k2]; save(); render(); }
-});
-function items(){ return Object.keys(CART).map(function(k){ var a=k.split("|"); var p=PRODUCTS.find(function(x){return x.id===a[0];}); return p?{k:k,p:p,o:a[1],q:CART[k]}:null; }).filter(Boolean); }
-function render(){
-  var it=items(), total=0, n=0, hours=0;
-  it.forEach(function(x){ total+=x.p.price*x.q; n+=x.q; hours+=x.p.h*x.q; });
-  $("lines").innerHTML = it.length ? it.map(function(x){ return '<div class="line"><div>'+esc(x.p.name)+(x.o?' · <span class="muted">'+esc(x.o)+"</span>":"")+'<div class="q">'+x.q+" × "+eur(x.p.price)+"</div></div><b>"+eur(x.p.price*x.q)+'</b><div><button type="button" data-rm="'+esc(x.k)+'" data-v="-1" aria-label="Quitar uno">−</button><button type="button" data-rm="'+esc(x.k)+'" data-v="1" aria-label="Añadir uno">+</button></div></div>'; }).join("")
-    : '<div class="empty">Aún no has añadido nada. Elige arriba lo que quieras y pulsa «Añadir».</div>';
-  $("tot").textContent=eur(total);
-  $("plazo").textContent = it.length ? "Plazo orientativo: unos "+(Math.ceil(hours/16)+2)+" días. Te confirmamos el día exacto por WhatsApp." : "";
-  $("bar-n").textContent = n ? n+(n===1?" pieza":" piezas")+" en tu pedido" : "Tu pedido está vacío";
-  $("bar-t").textContent = eur(total);
-  var nom=$("nombre").value.trim(), nota=$("nota").value.trim();
-  var msg = it.length ? ["Hola, quiero hacer un pedido de recuerdos de Puebla de San Miguel:"].concat(it.map(function(x){ return "• "+x.q+" × "+x.p.name+(x.o?" ("+x.o+")":"")+": "+eur(x.p.price*x.q); }),
-     ["Total: "+eur(total), nom?"Me llamo "+nom+".":"", nota?"Nota: "+nota:"", "¿Para cuándo estaría?"]).filter(Boolean).join("\n")
-     : "Hola, quería información sobre los recuerdos de Puebla de San Miguel.";
-  $("msg").textContent=msg;
-  $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
-  $("wa").textContent = it.length ? "Pedir por WhatsApp · "+eur(total) : "Preguntar por WhatsApp";
-}
-["nombre","nota"].forEach(function(id){ $(id).addEventListener("input",function(e){ try{ localStorage.setItem("puebla_"+id,e.target.value); }catch(_){} render(); }); });
-var pretty="+34 "+PHONE.slice(2).replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3");
-$("num").textContent=pretty; $("num2").textContent=pretty;
-function copy(t,ok){ var s=$("status"); try{ navigator.clipboard.writeText(t).then(function(){s.textContent=ok;},function(){s.textContent="No se ha podido copiar: selecciónalo y cópialo a mano.";}); }catch(e){ s.textContent="No se ha podido copiar: selecciónalo y cópialo a mano."; } }
-$("copynum").addEventListener("click",function(){ copy(pretty,"Número copiado."); });
-$("copymsg").addEventListener("click",function(){ copy($("msg").textContent,"Mensaje copiado. Pégalo en WhatsApp y envíalo."); });
-render();
-
-// visor de fotos: toca para ampliar, toca otra vez para acercar, Esc o × para cerrar
-(function(){
-  var lb=$("lb"), st=lb.querySelector(".st"), bi=st.querySelector("img"), cap=lb.querySelector("p"), last=null;
-  function open(img){ last=img; bi.src=img.src; bi.alt=img.alt; cap.textContent=img.alt; st.classList.remove("z"); lb.classList.add("on"); document.body.style.overflow="hidden"; lb.querySelector(".x").focus(); }
-  function close(){ lb.classList.remove("on"); document.body.style.overflow=""; if(last) last.focus(); }
-  lb.querySelector(".x").addEventListener("click",close);
-  bi.addEventListener("click",function(e){ e.stopPropagation(); st.classList.toggle("z"); });
-  st.addEventListener("click",function(e){ if(e.target===st) close(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&lb.classList.contains("on")) close(); });
-  document.addEventListener("click",function(e){ var img=e.target.closest("img"); if(img && !lb.contains(img)){ open(img); } });
-})();
-</script>
+<script src="../js/config.js?v=20261202g"></script>
+<script src="datos.js?v=20261205a"></script>
+<script src="../js/app.js?v=20261205c"></script>
 </body>
 </html>
