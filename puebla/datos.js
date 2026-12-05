@@ -8,6 +8,7 @@
 (function () {
   var C = window.LKZ;
   C.saludo = "Hola Linkazo Lab 👋 Soy de Puebla de San Miguel.";
+  C.saludoPedido = "Hola Linkazo Lab 👋 Soy {nombre}, de Puebla de San Miguel.";
   C.aviso = "";
   C.vacio = "Todavía no has añadido nada. Mira los recuerdos y pulsa «Añadir».";
   C.ideaId = "idea";

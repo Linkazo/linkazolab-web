@@ -186,7 +186,7 @@
     if (env && (!dir || !/^\d{5}$/.test(cp) || !pob)) { err.textContent = "Para el envío necesito dirección, código postal (5 cifras) y población."; return; }
     if (!$("oOk").checked) { err.textContent = "Marca la casilla de condiciones y privacidad."; return; }
     var r = ref();
-    var t = HOLA + " Quiero hacer este pedido (" + r + "):\n\n";
+    var t = (C.saludoPedido ? C.saludoPedido.replace("{nombre}", nombre) : HOLA) + " Quiero hacer este pedido (" + r + "):\n\n";
     cart.forEach(function (l) { var p = byId[l.id]; t += "• " + l.q + " × " + p.n + (l.color ? " — " + l.color : "") + (l.name ? " — nombre: «" + l.name + "»" : "") + " — " + eur(lineTotal(l)) + "\n"; });
     packs().forEach(function (d) { t += "• Descuento " + d.label + " — −" + eur(d.save) + "\n"; });
     t += "\nTotal productos: " + eur(total()) + "\n";
@@ -194,7 +194,7 @@
     t += "Entrega: " + (env ? "envío a domicilio (dime el coste)" : (eo.getAttribute("data-msg") || "recogida en mano en Valencia")) + "\n";
     if (env) t += "Dirección: " + dir + ", " + cp + " " + pob + (prov ? " (" + prov + ")" : "") + "\n";
     t += "Pago: " + $("oPago").value + "\n";
-    t += "Nombre: " + nombre + "\n";
+    if (!C.saludoPedido) t += "Nombre: " + nombre + "\n";
     var notas = cleanMulti($("oNotas").value, 500); if (notas) t += "Notas: " + notas + "\n";
     openWA(t);
     toast("Abriendo WhatsApp… pulsa enviar allí");
