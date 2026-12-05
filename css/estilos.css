@@ -238,3 +238,25 @@ footer a.inl{display:inline;padding:0}
 .card .bd p.meas{color:var(--cyan);font-size:12.5px;letter-spacing:.02em}
 .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
 .faqimg{margin-top:12px;border-radius:var(--r);max-width:520px}
+
+/* Página del pueblo: productos grandes y más contraste (público de todas las edades) */
+.pueblo{--muted:#c9d2e0;--line:#3a4460;font-size:17px}
+.pueblo .hero p.lead{font-size:19px;color:#dde4ee}
+.pueblo .grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:24px}
+.pueblo .card{border-color:#3a4460}
+.pueblo .card .ph{background:#e9e6df}
+.pueblo .card .bd{padding:20px;gap:10px}
+.pueblo .card h3{font-size:21px;line-height:1.25}
+.pueblo .card .bd p{font-size:16.5px;color:#dde4ee;line-height:1.55}
+.pueblo .card .bd p.meas{font-size:15px;color:#5fe9ff;font-weight:600}
+.pueblo .card .tag{font-size:13px;padding:5px 10px;background:rgba(11,13,20,.92)}
+.pueblo .opts label{font-size:14.5px;color:#dde4ee;font-weight:600}
+.pueblo select,.pueblo input,.pueblo textarea{font-size:17px;padding:12px 14px;background:#0d1019;border-color:#4a5675}
+.pueblo .price{font-size:30px}
+.pueblo .add{background:var(--green);color:#06210a;font-size:17px;padding:12px 22px}
+.pueblo .add:hover{filter:brightness(1.1)}
+.pueblo .chip{font-size:16px;padding:10px 18px;border-color:#4a5675}
+.pueblo .blk-h p,.pueblo .note,.pueblo .step p,.pueblo details p,.pueblo .ex p{color:#dde4ee;font-size:16.5px}
+.pueblo summary{font-size:17px}
+.pueblo .menu a{font-size:16px}
+@media (max-width:900px){.pueblo .grid{grid-template-columns:1fr}}
