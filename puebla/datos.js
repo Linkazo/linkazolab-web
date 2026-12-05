@@ -8,7 +8,7 @@
 (function () {
   var C = window.LKZ;
   C.saludo = "Hola Linkazo Lab 👋 Soy de Puebla de San Miguel.";
-  C.aviso = "🎄 Pedidos para Navidad: hasta el <b>14 de diciembre</b> con envío y hasta el <b>20</b> para entregar en mano.";
+  C.aviso = "";
   C.vacio = "Todavía no has añadido nada. Mira los recuerdos y pulsa «Añadir».";
   C.ideaId = "idea";
   C.ideaTxt = "¿Quieres una? Pídela por WhatsApp";

@@ -6,7 +6,7 @@ window.LKZ = {
   whatsapp: "34633563555",
 
   // Aviso de la franja superior. Déjalo en "" para ocultarlo.
-  aviso: "🎄 Pedidos para Navidad: hasta el <b>14 de diciembre</b> con envío y hasta el <b>20</b> con recogida en Valencia.",
+  aviso: "",
 
   // Datos del titular (obligatorios por ley en el aviso legal antes de publicar la web)
   titular: {
