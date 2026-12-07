@@ -19,7 +19,6 @@ window.LKZ_CATALOGO = [
   {"id": "copos", "c": "navidad", "n": "Copos de nieve (pack de 4)", "p": 3, "img": "pg_copos", "real": false, "d": "Cuatro copos distintos para colgar en el árbol, la ventana o un regalo."},
   {"id": "adorno_nombre", "c": "navidad", "n": "Adorno con nombre", "p": 3, "img": "pg_adornos_nombre", "real": false, "nombre": true, "d": "Adorno para el árbol con el nombre que elijas. Un detalle para cada persona de la familia."},
   {"id": "farolillo", "c": "navidad", "n": "Farolillo de luz", "p": 4, "img": "pg_farolillo", "real": false, "d": "Farolillo decorativo que reparte la luz con un brillo suave. Para vela LED (no incluida)."},
-  {"id": "huevo_dragon", "c": "articulados", "n": "Huevo de dragón", "p": 5, "img": "pg_huevo_dragon", "real": false, "top": "Novedad", "d": "Huevo con escamas cuyos anillos giran por separado. Bonito de decoración y entretenido de tocar."},
   {"id": "lagartija", "c": "articulados", "n": "Lagartija articulada", "p": 3, "img": "pg_lagartija", "real": false, "d": "Se mueve como una de verdad: todo el cuerpo es articulado. Divertida para pequeños y mayores."},
   {"id": "dragon", "c": "articulados", "n": "Dragón articulado", "p": 4, "img": "pg_dragon_articulado", "real": false, "d": "Dragón flexible que se mueve y se enrosca. No para quieto en las manos."},
   {"id": "pulpo", "c": "articulados", "n": "Pulpo articulado", "p": 4.5, "img": "pg_pulpo_articulado", "real": false, "d": "Pulpo con tentáculos que se mueven. Gracioso para decorar y para juguetear."},
