@@ -123,11 +123,14 @@
   function lineTotal(l) { return byId[l.id].p * l.q; }
   function packs() {
     var units = {}, out = [];
-    cart.forEach(function (l) { if (byId[l.id].pack) units[l.id] = (units[l.id] || 0) + l.q; });
-    Object.keys(units).forEach(function (id) {
-      var p = byId[id], n = Math.floor(units[id] / p.pack[0]);
+    /* packG: productos distintos que cuentan juntos para el mismo pack (p. ej. llaveros articulados) */
+    var first = {};
+    cart.forEach(function (l) { var p = byId[l.id]; if (p.pack) { var k = p.packG || l.id; units[k] = (units[k] || 0) + l.q; if (!first[k]) first[k] = p; } });
+    Object.keys(units).forEach(function (k) {
+      var p = first[k], n = Math.floor(units[k] / p.pack[0]);
       var save = Math.round((n * (p.pack[0] * p.p - p.pack[1])) * 100) / 100;
-      if (n > 0 && save > 0) out.push({ id: id, n: n, save: save, label: p.n + ": " + p.pack[0] + " por " + eur(p.pack[1]) + (n > 1 ? " (×" + n + ")" : "") });
+      var nom = p.packN || p.n;
+      if (n > 0 && save > 0) out.push({ id: k, n: n, save: save, label: nom + ": " + p.pack[0] + " por " + eur(p.pack[1]) + (n > 1 ? " (×" + n + ")" : "") });
     });
     return out;
   }
