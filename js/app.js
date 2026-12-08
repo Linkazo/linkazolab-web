@@ -236,6 +236,8 @@
       f: [["lego_roto_1", "Tres cuartos"], ["lego_roto_2", "De frente"], ["lego_roto_3", "Lado contrario"]] },
     { t: "Figuras pintadas", k: "real", d: "Impresas en un solo color y pintadas después, con sus sombras y detalles. Así queda una pieza con acabado pintado.",
       f: [["19_lugia_horizontal_tres_cuartos", "Tres cuartos"], ["16_lugia_horizontal_frontal", "De frente"], ["07_mew_plano_general_3", "Figura pequeña pintada"]] },
+    { t: "Dragón en verde jade translúcido", k: "real", d: "Figura de dragón enroscado sobre una base de llamas, impresa en PLA verde jade translúcido y sin pintar. El material deja pasar la luz y le da un brillo como de cristal. ¿Te gustaría una figura así en el color que quieras? Cuéntame tu idea.",
+      f: [["dragon_jade_1", "De frente"], ["dragon_jade_2", "Perfil izquierdo"], ["dragon_jade_3", "Perfil derecho"], ["dragon_jade_4", "Por detrás"]] },
     { t: "Maletín de herramientas", k: "real", d: "250 × 180 × 150 mm, impreso entero y sin tornillos, con asa, compartimentos y tapa con logo. Si necesitas una caja u organizador a medida, te lo diseñamos.",
       f: [["01_maletin_frontal", "Frontal"], ["maletin_abierto", "Abierto con las herramientas"], ["02_maletin_interior", "Interior"], ["03_maletin_tapa_logo", "Tapa con logo"]] },
     { t: "Reloj de incienso barco-dragón", k: "real", d: "Inspirado en los relojes de incienso japoneses: el barco marca el tiempo mientras se consume la varilla. Una pieza decorativa diferente.",
