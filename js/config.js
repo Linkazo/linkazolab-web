@@ -38,7 +38,7 @@ window.LKZ = {
     { n: "Negro",                  hex: "#000000", a: "brillo",      hay: true, foto: "" }, // PLA Basic Negro + PLA Absolute Black
     { n: "Blanco",                 hex: "#FFFFFF", a: "brillo",      hay: true, foto: "" }, // PLA Basic Blanco
     { n: "Gris",                   hex: "#9B9EA0", a: "mate",        hay: true, foto: "" }, // PLA Matte Ash Gray
-    { n: "Cian",                   hex: "#0086D6", a: "brillo",      hay: true, foto: "" }, // PLA Basic Cian
+    { n: "Cian",                   hex: "#0086D6", a: "brillo",      hay: true, foto: "color_cian.jpg" }, // PLA Basic Cian
     { n: "Rosa",                   hex: "#F7CED7", a: "brillo",      hay: true, foto: "" }, // PLA (pure) rosa
     { n: "Azul bebé",              hex: "#A8C8EC", a: "brillo",      hay: true, foto: "" }, // PLA (pure) Baby Blue
     { n: "Verde jade translúcido", hex: "#00A355", a: "translucido", hay: true, foto: "" }, // PLA Translucent Light Jade (tono ajustado a cómo queda impreso)
