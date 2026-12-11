@@ -260,3 +260,27 @@ footer a.inl{display:inline;padding:0}
 .pueblo summary{font-size:17px}
 .pueblo .menu a{font-size:16px}
 @media (max-width:900px){.pueblo .grid{grid-template-columns:1fr}}
+
+/* ---------- Colores en circulitos (paleta de config.js) ---------- */
+.swbox{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.swh .swnm{color:var(--fg);font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:7px}
+.dot{width:26px;height:26px;border-radius:50%;padding:0;cursor:pointer;flex:none;border:1px solid rgba(255,255,255,.35);box-shadow:inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.35);background-color:#777;background-repeat:no-repeat;position:relative}
+.dot.mate{box-shadow:none}
+.dot.translucido{box-shadow:inset 2px 2px 6px rgba(255,255,255,.7),inset -2px -3px 6px rgba(0,0,0,.12)}
+.dot.translucido::after{content:"";position:absolute;inset:4px auto auto 5px;width:7px;height:4px;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-30deg)}
+.dot.sorpresa{background-image:conic-gradient(#ff4d4d,#ffd23f,#39ff14,#00d8f0,#7a5cff,#ff4dd2,#ff4d4d)}
+.sw .dot[aria-checked="true"]{outline:2px solid var(--green);outline-offset:2px}
+.sw .dot:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.paleta-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:18px}
+.paleta-box h3{font-size:15px;margin-bottom:10px}
+.paleta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 14px}
+.paleta li{display:grid;justify-items:center;gap:4px;width:74px;text-align:center;font-size:12px;line-height:1.25;color:var(--fg)}
+.paleta .dot.big{width:38px;height:38px;cursor:default}
+.paleta .pac{font-size:11px;color:var(--amber)}
+.paleta .swfoto{width:48px;height:48px;border-radius:50%;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.35)}
+.paleta-box .note{margin-top:10px}
+.pueblo .dot{width:34px;height:34px}
+.pueblo .swbox{font-size:14.5px;color:#dde4ee}
+.pueblo .paleta li{width:86px;font-size:14px}
+.pueblo .paleta .dot.big{width:44px;height:44px}

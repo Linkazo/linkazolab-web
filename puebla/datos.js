@@ -19,6 +19,7 @@
 })();
 
 window.LKZ_KEY = "lkz_puebla_v1";
+window.LKZ_IMG = "../img/"; // fotos de muestras de color: las de la web principal
 
 window.LKZ_CATS = [
   ["navidad", "Navidad"],

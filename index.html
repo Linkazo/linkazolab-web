@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://linkazo.github.io/linkazolab-web/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/estilos.css?v=20261205c">
+<link rel="stylesheet" href="css/estilos.css?v=20261211a">
 </head>
 <body>
 <a class="sr" href="#idea">Saltar a «Tu idea»</a>
@@ -129,6 +129,11 @@
         <h2>Ideas listas para pedir</h2>
         <p>Elige, añade al pedido y envíamelo por WhatsApp. Te confirmo plazo y total antes de pagar nada. Puedes elegir el color de cada pieza y, si quieres cambiarle algo (nombre, tamaño, tema), dímelo en el pedido.</p>
       </div>
+      <div class="paleta-box" id="colores">
+        <h3>Colores disponibles</h3>
+        <ul class="paleta" id="paleta" data-zoom></ul>
+        <p class="note" id="paletaNota"></p>
+      </div>
       <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por categoría"></div>
       <div class="grid" id="grid" data-zoom></div>
       <p class="note">Las imágenes marcadas como «Diseño» son del modelo antes de imprimir: la pieza real puede variar un poco de color y acabado.</p>
@@ -171,7 +176,7 @@
       <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España. El coste depende del tamaño y del destino; te lo digo antes de que pagues. En Valencia ciudad también puedes recogerlo en mano, gratis.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Con Bizum o en efectivo al recoger. En envíos y en piezas personalizadas se paga por Bizum antes de preparar el pedido.</p></details>
       <details><summary>¿De qué material son las piezas?</summary><p>De PLA, un plástico de origen vegetal, o PETG para piezas que necesitan más resistencia. No son aptas para niños menores de 3 años (tienen piezas pequeñas) ni para estar en contacto con comida o al sol dentro del coche.</p></details>
-      <details><summary>¿Puedo elegir el color?</summary><p>Sí. Al añadir una pieza eliges el color entre los disponibles. Si eliges «Color sorpresa» uso el que mejor le quede.</p></details>
+      <details><summary>¿Puedo elegir el color?</summary><p>Sí. Al añadir una pieza tocas el círculo del color que quieras entre los que tengo ahora (los ves todos en <a href="#colores">Colores disponibles</a>). Si eliges «Color sorpresa» uso el que mejor le quede.</p></details>
       <details><summary>¿Puedo devolver un pedido?</summary><p>Las piezas del catálogo sin personalizar tienen 14 días para devolverlas. Las personalizadas o hechas a medida no se pueden devolver, salvo que lleguen defectuosas. Lo tienes todo en las <a href="condiciones.html">condiciones de venta</a>.</p></details>
     </div>
   </section>
@@ -241,8 +246,8 @@
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="js/config.js?v=20261205a"></script>
+<script src="js/config.js?v=20261211a"></script>
 <script src="js/catalogo.js?v=20261207k"></script>
-<script src="js/app.js?v=20261208a"></script>
+<script src="js/app.js?v=20261211a"></script>
 </body>
 </html>

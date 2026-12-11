@@ -59,12 +59,83 @@
     (list || C.colores).forEach(function (c) { s.appendChild(el("option", { text: c })); });
     return s;
   }
+  /* ---------- Colores en circulitos (paleta de config.js) ---------- */
+  var PAL = C.paleta || [], ACAB = { mate: "mate", translucido: "translúcido" };
+  function palFind(n) {
+    n = String(n).toLowerCase().trim();
+    return PAL.filter(function (c) { return c.n.toLowerCase() === n; })[0] || null;
+  }
+  // "Negro" → [negro]; "Cian y blanco" → [cian, blanco]; "Todo gris" → [gris]; si no, null
+  function palParts(name) {
+    var one = palFind(name); if (one) return [one];
+    var parts = String(name).replace(/^todo\s+/i, "").split(/\s+y\s+/i).map(palFind);
+    return parts.every(Boolean) ? parts : null;
+  }
+  function paintDot(dot, name) {
+    if (name === "Color sorpresa") { dot.className += " sorpresa"; return; }
+    var parts = palParts(name) || [];
+    if (parts.length === 1) {
+      var h = parts[0].hex.replace("#", ""), al = parts[0].a === "translucido" ? 0.6 : 1;
+      var rgba = "rgba(" + [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }).join(",") + "," + al + ")";
+      if (al < 1) { dot.style.backgroundColor = "#eef1f2"; dot.style.backgroundImage = "linear-gradient(" + rgba + "," + rgba + ")"; } // translúcido: como el filamento a contraluz
+      else dot.style.backgroundColor = rgba;
+      if (ACAB[parts[0].a]) dot.className += " " + parts[0].a;
+    } else if (parts.length === 2) {
+      dot.style.backgroundImage = "linear-gradient(135deg," + parts[0].hex + " 50%," + parts[1].hex + " 50%)";
+    }
+  }
+  function colorLabel(name) {
+    var parts = palParts(name);
+    return parts && parts.length === 1 && ACAB[parts[0].a] && name.toLowerCase().indexOf(ACAB[parts[0].a]) < 0 ? name + " (" + ACAB[parts[0].a] + ")" : name;
+  }
+  /* Selector de color con circulitos. Devuelve un objeto con .node y .value (como un select).
+     Si algún color de la lista no está en la paleta, se usa el desplegable de siempre. */
+  function colorPicker(id, list) {
+    list = list || C.colores;
+    var ok = list.every(function (n) { return n === "Color sorpresa" || palParts(n); });
+    if (!ok) { var s = colorSelect(id, list); return { node: s, get value() { return s.value; }, set value(v) { s.value = v; } }; }
+    var cur = list[0], btns = [];
+    var nm = el("b", { class: "swnm" });
+    var row = el("div", { class: "sw", role: "radiogroup", id: id });
+    function pick(v) {
+      if (list.indexOf(v) < 0) return;
+      cur = v; nm.textContent = colorLabel(v);
+      btns.forEach(function (b) { var on = b.getAttribute("data-c") === v; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+    }
+    list.forEach(function (n, i) {
+      var b = el("button", { type: "button", class: "dot", role: "radio", title: colorLabel(n), "aria-label": colorLabel(n), "data-c": n });
+      paintDot(b, n);
+      b.addEventListener("click", function () { pick(n); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!d) return; e.preventDefault();
+        var j = (i + d + list.length) % list.length; pick(list[j]); btns[j].focus();
+      });
+      btns.push(b); row.appendChild(b);
+    });
+    pick(cur);
+    var box = el("div", { class: "swbox" }, [el("span", { class: "swh" }, ["Color: ", nm]), row]);
+    return { node: box, get value() { return cur; }, set value(v) { pick(v); } };
+  }
+  // Bloque «Colores disponibles»: todos los colores que hay, con su nombre y foto de muestra si existe
+  if ($("paleta")) {
+    var hay = PAL.filter(function (c) { return c.hay; }), raro = false;
+    hay.forEach(function (c) {
+      var dot = el("span", { class: "dot big" }); paintDot(dot, c.n);
+      if (ACAB[c.a]) raro = true;
+      var kids = [c.foto ? el("img", { class: "zoom swfoto", src: (window.LKZ_IMG || "img/") + c.foto, alt: "Pieza impresa en " + c.n + " (foto real)", loading: "lazy", "data-info-t": c.n, "data-info-d": "Pieza real impresa con esta bobina." + (ACAB[c.a] ? " Es " + ACAB[c.a] + ": el tono cambia con la luz." : "") }) : dot,
+        el("span", { class: "pnm", text: c.n }), ACAB[c.a] && c.n.toLowerCase().indexOf(ACAB[c.a]) < 0 ? el("span", { class: "pac", text: ACAB[c.a] }) : null];
+      $("paleta").appendChild(el("li", null, kids));
+    });
+    if ($("paletaNota")) $("paletaNota").textContent = "Son los colores de las bobinas que tengo ahora en el taller." + (raro ? " En pantalla nunca se ven exactos: los mate y sobre todo los translúcidos cambian bastante con la luz y el grosor de la pieza." : "") + (hay.some(function (c) { return c.foto; }) ? " Toca una foto para ver una pieza real en ese color." : " Si dudas entre dos, pídeme una foto por WhatsApp.");
+  }
+
   /* Opciones de un producto: diseño (p.v = [etiqueta, [opciones]]), color (p.cols o los
      de config.js; p.cols = false sin color) y nombre (p.nombre, p.nmax, p.nlabel). */
   function optsFor(p, pre, from) {
     var box = el("div", { class: "opts" }), vs = null, cs = null, ni = null, nmax = p.nmax || 14;
     if (p.v) { vs = colorSelect(pre + "var-" + p.id, p.v[1]); if (from && from.vs) vs.value = from.vs.value; box.appendChild(el("label", null, [p.v[0], vs])); }
-    if (p.cols !== false) { cs = colorSelect(pre + "col-" + p.id, p.cols); if (from && from.cs) cs.value = from.cs.value; box.appendChild(el("label", null, ["Color", cs])); }
+    if (p.cols !== false) { cs = colorPicker(pre + "col-" + p.id, p.cols); if (from && from.cs) cs.value = from.cs.value; box.appendChild(cs.node.tagName === "SELECT" ? el("label", null, ["Color", cs.node]) : cs.node); }
     if (p.nombre) {
       ni = el("input", { id: pre + "nom-" + p.id, maxlength: String(nmax), placeholder: p.nph || "Escribe el nombre", autocomplete: "off" });
       box.appendChild(el("label", null, [p.nlabel || ("Nombre (máx. " + nmax + " letras)"), ni]));
