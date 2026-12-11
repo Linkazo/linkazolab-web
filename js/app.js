@@ -165,7 +165,7 @@
     var g = $("grid"); g.textContent = "";
     CAT.filter(function (p) { return filter === "todo" || p.c === filter; })
       .map(function (p, i) { return { p: p, i: i }; })
-      .sort(function (x, y) { return (y.p.real ? 1 : 0) - (x.p.real ? 1 : 0) || x.i - y.i; })
+      .sort(function (x, y) { return x.i - y.i; }) /* orden del catálogo, sin adelantar las fotos reales (Oscar 11/12) */
       .map(function (x) { return x.p; })
       .forEach(function (p) {
       var ph = el("div", { class: "ph" }, [el("img", { src: "img/" + p.img + ".jpg", alt: p.n, loading: "lazy", width: "900", height: "675", "data-pid": p.id })]);
