@@ -33,6 +33,7 @@ window.LKZ = {
        el tono real puede variar).
      - foto: foto real de una muestra impresa con esa bobina (por ejemplo "color_negro.jpg"
        dentro de img/). Si la pones, se ve al tocar el color en «Colores disponibles». */
+  /* Solo PLA: el PETG no se ofrece en la web (no saca bien los detalles pequeños). */
   paleta: [
     { n: "Negro",                  hex: "#000000", a: "brillo",      hay: true, foto: "" }, // PLA Basic Negro + PLA Absolute Black
     { n: "Blanco",                 hex: "#FFFFFF", a: "brillo",      hay: true, foto: "" }, // PLA Basic Blanco
@@ -40,12 +41,8 @@ window.LKZ = {
     { n: "Cian",                   hex: "#0086D6", a: "brillo",      hay: true, foto: "" }, // PLA Basic Cian
     { n: "Rosa",                   hex: "#F7CED7", a: "brillo",      hay: true, foto: "" }, // PLA (pure) rosa
     { n: "Azul bebé",              hex: "#A8C8EC", a: "brillo",      hay: true, foto: "" }, // PLA (pure) Baby Blue
-    { n: "Morado",                 hex: "#A7A4E0", a: "mate",        hay: true, foto: "" }, // PETG Matte Violet
-    { n: "Verde pino",             hex: "#034638", a: "brillo",      hay: true, foto: "" }, // PETG Basic Pine Green
-    { n: "Verde jade translúcido", hex: "#A9DCC4", a: "translucido", hay: true, foto: "dragon_jade_1.jpg" }, // PLA Translucent Light Jade (foto: el dragón impreso con esta bobina)
-    { n: "Rosa cereza translúcido",hex: "#F2A7BE", a: "translucido", hay: true, foto: "" }, // PLA Translucent Cherry Pink
-    { n: "Gris translúcido",       hex: "#8E8E8E", a: "translucido", hay: true, foto: "" }, // PETG Translucent gris
-    { n: "Morado translúcido",     hex: "#D6ABFF", a: "translucido", hay: true, foto: "" }  // PETG Translucent Purple
+    { n: "Verde jade translúcido", hex: "#00A355", a: "translucido", hay: true, foto: "" }, // PLA Translucent Light Jade (tono ajustado a cómo queda impreso)
+    { n: "Rosa cereza translúcido",hex: "#E8457A", a: "translucido", hay: true, foto: "" }  // PLA Translucent Cherry Pink (tono más vivo, para distinguirlo del rosa)
   ]
 };
 // Lista de nombres para elegir (sale sola de la paleta; no hace falta tocarla)
