@@ -4,7 +4,7 @@
    6 €/h de trabajo, 20 % de margen, mínimo 3 €, PLA 15 €/kg) con los gramos y tiempos
    reales de Bambu Studio de cada tanda.
    c: categoría · p: precio · img: foto en img/ · real: true = foto de la pieza impresa
-   (salen primero) · nombre: se personaliza · pack: [unidades, precio del pack]
+   (etiqueta «Foto real») · nombre: se personaliza · pack: [unidades, precio del pack]
    ============================================================ */
 window.LKZ_CATS = [
   ["navidad","Navidad"],
