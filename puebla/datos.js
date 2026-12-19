@@ -2,7 +2,7 @@
    PÁGINA DEL PUEBLO · Puebla de San Miguel
    Usa el mismo diseño y la misma tienda que la web de Linkazo Lab, con su propio
    catálogo. Para cambiar un precio, cambia el número de "p".
-   Precios elegidos por Oscar el 05/12/2026 (todos cubren el coste de plástico, máquina y extras).
+   Precios subidos por Oscar el 19/12/2026 (antes 05/12/2026) (todos cubren el coste de plástico, máquina y extras).
    m: medida · v: [etiqueta, opciones de diseño] · nombre: texto que pide si falta
    ============================================================ */
 (function () {
@@ -38,36 +38,36 @@ window.LKZ_CATALOGO = [
   {"id": "bola_calderon", "c": "navidad", "n": "Bola de Navidad del Calderón", "p": 2, "img": "bola_calderon", "real": false, "top": "Novedad", "m": "8 cm · como un posavasos",
    "cols": ["Cian y blanco", "Negro y blanco", "Azul bebé y blanco", "Rosa y blanco", "Todo blanco", "Todo gris"],
    "d": "El Calderón nevado con su pilón y «1.838 m», el pueblo con la torre a sus pies, la luna y las estrellas, y «La Puebla · Navidad 2026». El fondo sale del color que elijas y el relieve en blanco. Con anilla para colgarla en el árbol."},
-  {"id": "grande", "c": "regalo", "n": "Maqueta grande de la plaza", "p": 20, "img": "maqueta", "real": false, "top": "Pieza de exposición", "m": "23,5 × 20,9 cm · como un folio doblado",
+  {"id": "grande", "c": "regalo", "n": "Maqueta grande de la plaza", "p": 21, "img": "maqueta", "real": false, "top": "Pieza de exposición", "m": "23,5 × 20,9 cm · como un folio doblado",
    "d": "La plaza con todo detalle: balcones, tejados, la iglesia con su piedra, la torre con su campana, la cúpula de teja y el empedrado. Va en caja con papel de seda."},
-  {"id": "mini", "c": "regalo", "n": "Maqueta mini de la plaza", "p": 8, "img": "maqueta_mini", "real": false, "top": "El regalo perfecto", "m": "11,8 × 10,5 cm · cabe en la palma de la mano",
+  {"id": "mini", "c": "regalo", "n": "Maqueta mini de la plaza", "p": 9, "img": "maqueta_mini", "real": false, "top": "El regalo perfecto", "m": "11,8 × 10,5 cm · cabe en la palma de la mano",
    "d": "La plaza entera en pequeño: la iglesia, el ayuntamiento, las casas y el árbol de la plaza. En caja kraft."},
-  {"id": "mapa", "c": "regalo", "n": "Mapa en relieve del término", "p": 6, "img": "mapa", "real": false, "m": "12 × 12 cm · como un posavasos grande",
+  {"id": "mapa", "c": "regalo", "n": "Mapa en relieve del término", "p": 7, "img": "mapa", "real": false, "m": "12 × 12 cm · como un posavasos grande",
    "d": "Las montañas del término en 3D con el pueblo, Las Blancas y el Calderón (1.838 m) marcados. Para la estantería."},
-  {"id": "sabina", "c": "regalo", "n": "Sabina milenaria", "p": 6, "img": "sabina", "real": false, "top": "Bosque del Año 2026", "m": "7,6 cm de alto",
+  {"id": "sabina", "c": "regalo", "n": "Sabina milenaria", "p": 7, "img": "sabina", "real": false, "top": "Bosque del Año 2026", "m": "7,6 cm de alto",
    "d": "Una sabina de Las Blancas con el tronco retorcido, las raíces sobre la roca y la copa en mechones, sobre su peana con «Las Blancas · Bosque del Año 2026»."},
-  {"id": "posavasos", "c": "regalo", "n": "Posavasos, juego de 4", "p": 5, "img": "posavasos", "real": false, "m": "9,5 cm cada uno · como un CD pequeño",
-   "d": "Cuatro posavasos: la iglesia, la sabina, la plaza de San Miguel y el nombre del pueblo. En caja. Para bebidas frías. Sale a 1,25 € cada uno."},
-  {"id": "abre", "c": "regalo", "n": "Abrebotellas y abrelatas", "p": 2, "img": "abrebotellas", "real": false, "top": "Para las fiestas", "m": "9 × 3,5 cm · como un mechero alargado",
+  {"id": "posavasos", "c": "regalo", "n": "Posavasos, juego de 4", "p": 6, "img": "posavasos", "real": false, "m": "9,5 cm cada uno · como un CD pequeño",
+   "d": "Cuatro posavasos: la iglesia, la sabina, la plaza de San Miguel y el nombre del pueblo. En caja. Para bebidas frías. Sale a 1,50 € cada uno."},
+  {"id": "abre", "c": "regalo", "n": "Abrebotellas y abrelatas", "p": 3, "img": "abrebotellas", "real": false, "top": "Para las fiestas", "m": "9 × 3,5 cm · como un mechero alargado",
    "d": "Con «Puebla de San Miguel» y la torre. Lleva una pieza de acero que abre las chapas sin gastarse y una punta para la anilla de las latas."},
-  {"id": "llavero", "c": "detalles", "n": "Llavero de la iglesia", "p": 2, "img": "llavero", "real": false, "top": "El más vendido", "m": "3,8 × 7,1 cm · como una caja de cerillas",
+  {"id": "llavero", "c": "detalles", "n": "Llavero de la iglesia", "p": 2.5, "img": "llavero", "real": false, "top": "El más vendido", "m": "3,8 × 7,1 cm · como una caja de cerillas",
    "d": "La iglesia tal como es: la torre con su cruz, la portada con la reja y la cúpula de teja, piedra a piedra. Con el nombre del pueblo."},
-  {"id": "iman", "c": "detalles", "n": "Imán para la nevera", "p": 1.5, "img": "imanes", "real": false, "top": "Tres diseños", "m": "5 × 3,8 cm · como una caja de cerillas",
+  {"id": "iman", "c": "detalles", "n": "Imán para la nevera", "p": 2, "img": "imanes", "real": false, "top": "Tres diseños", "m": "5 × 3,8 cm · como una caja de cerillas",
    "v": ["Diseño", ["La iglesia", "La sabina", "El Calderón · 1.838 m"]],
    "d": "La iglesia, la sabina de Las Blancas o la cima del Calderón con su pilón geodésico. Con imán fuerte detrás."},
-  {"id": "marca", "c": "detalles", "n": "Marcapáginas", "p": 1, "img": "marcapaginas", "real": false, "m": "3,5 × 15 cm · como un boli",
+  {"id": "marca", "c": "detalles", "n": "Marcapáginas", "p": 1.5, "img": "marcapaginas", "real": false, "m": "3,5 × 15 cm · como un boli",
    "v": ["Diseño", ["La torre", "La sabina"]],
    "d": "Con la torre de la iglesia o con la sabina, el nombre del pueblo y su borla."},
-  {"id": "placa_sab", "c": "detalles", "n": "Placa del Sabinar de Las Blancas", "p": 4, "img": "placa_sabinar", "real": false, "m": "10 × 7 cm · como una tarjeta grande",
+  {"id": "placa_sab", "c": "detalles", "n": "Placa del Sabinar de Las Blancas", "p": 4.5, "img": "placa_sabinar", "real": false, "m": "10 × 7 cm · como una tarjeta grande",
    "d": "La sabina milenaria con la sierra al fondo y el sello del Bosque del Año 2026. Para colgar."},
-  {"id": "placa", "c": "detalles", "n": "Placa de la iglesia en relieve", "p": 5, "img": "placa", "real": false, "m": "14 × 11 cm · como una postal",
+  {"id": "placa", "c": "detalles", "n": "Placa de la iglesia en relieve", "p": 6, "img": "placa", "real": false, "m": "14 × 11 cm · como una postal",
    "d": "La iglesia de San Miguel en relieve con la piedra de las paredes, la torre, la portada y la sierra detrás. Con agujero para colgarla."},
-  {"id": "sabina_p", "c": "detalles", "n": "Sabina pequeña", "p": 5, "img": "sabina", "real": false, "m": "5,7 cm de alto",
+  {"id": "sabina_p", "c": "detalles", "n": "Sabina pequeña", "p": 6, "img": "sabina", "real": false, "m": "5,7 cm de alto",
    "d": "La misma sabina milenaria en pequeño, con «Las Blancas» delante y «Bosque del Año 2026» detrás."},
-  {"id": "pena_llavero", "c": "penas", "n": "Llavero de peña", "p": 1.5, "img": "penas", "real": false, "top": "Por unidad", "m": "3,8 × 6,3 cm",
+  {"id": "pena_llavero", "c": "penas", "n": "Llavero de peña", "p": 2, "img": "penas", "real": false, "top": "Por unidad", "m": "3,8 × 6,3 cm",
    "nombre": "Escribe el nombre de la peña", "nmax": 40, "nlabel": "Nombre de la peña y año", "nph": "Ej.: Peña Los Tranquis 2027", "qty": "Número de llaveros",
    "d": "Con el nombre de la peña y el año de las fiestas, en el color de la peña. Pon cuántos queréis y se añaden todos de golpe."},
-  {"id": "pena_chapa", "c": "penas", "n": "Chapa de peña", "p": 1, "img": "pena", "real": false, "top": "Por unidad", "m": "4 × 4 cm · con imperdible",
+  {"id": "pena_chapa", "c": "penas", "n": "Chapa de peña", "p": 1.5, "img": "pena", "real": false, "top": "Por unidad", "m": "4 × 4 cm · con imperdible",
    "nombre": "Escribe el nombre de la peña", "nmax": 40, "nlabel": "Nombre de la peña y año", "nph": "Ej.: Peña Los Tranquis 2027", "qty": "Número de chapas",
    "d": "El mismo diseño en chapa redonda para llevar puesta en fiestas."}
 ];
