@@ -26,6 +26,10 @@ window.LKZ = {
     tresdbok: "https://3dbok.com/productores/linkazo-lab/"
   },
 
+  // Buzón de reseñas: dirección que termina en /exec (ver resenas-google/LEEME_RESENAS.md).
+  // Con "" el apartado de reseñas no se ve.
+  resenas: "",
+
   /* COLORES QUE TENGO AHORA (bobinas del taller). Salen como circulitos al elegir color.
      - Bobina nueva: copia una línea y cambia nombre (n), color (hex) y acabado (a).
      - Bobina acabada: pon hay: false (o borra la línea). Para volver a mostrarla, hay: true.
