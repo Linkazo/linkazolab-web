@@ -28,7 +28,7 @@ window.LKZ = {
 
   // Buzón de reseñas: dirección que termina en /exec (ver resenas-google/LEEME_RESENAS.md).
   // Con "" el apartado de reseñas no se ve.
-  resenas: "",
+  resenas: "https://script.google.com/macros/s/AKfycbzIE9JDQsbuikCTk98E-L9n57xB0-pP3rXNeu2SrXUN-tMl6k_VOm5TydE-JLwoiWxK/exec",
 
   /* COLORES QUE TENGO AHORA (bobinas del taller). Salen como circulitos al elegir color.
      - Bobina nueva: copia una línea y cambia nombre (n), color (hex) y acabado (a).
