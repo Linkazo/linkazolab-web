@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Linkazo Lab · Impresión 3D en Valencia</title>
 <meta name="description" content="Diseño e impresión 3D a medida en Valencia: cuéntame tu idea y la hago realidad. Regalos personalizados, figuras, piezas útiles y temas de tu equipo, serie o videojuego. Pide por WhatsApp.">
@@ -32,6 +32,7 @@
       <a href="#trabajos">Ejemplos</a>
       <a href="#maquetas">Maquetas</a>
       <a href="#tienda">Tienda</a>
+      <a href="#resenas" data-resenas hidden>Reseñas</a>
       <a href="#como">Cómo comprar</a>
       <a href="#faq">Dudas</a>
     </nav>
@@ -169,6 +170,53 @@
     </div>
   </section>
 
+  <!-- RESEÑAS (se ve solo si config.js tiene la dirección del buzón) -->
+  <section class="blk" id="resenas" hidden>
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Reseñas</span>
+        <h2>Lo que dicen quienes ya han comprado</h2>
+        <p>Solo puede opinar quien ha hecho un pedido: cada reseña lleva un código de compra que compruebo antes de publicarla. Salen todas, buenas y malas; solo dejo fuera las que tengan insultos, datos personales o no hablen del pedido.</p>
+      </div>
+      <p class="restado" id="rEstado" role="status"></p>
+      <div class="resenas" id="rLista" data-zoom></div>
+      <div class="rbtns">
+        <button class="btn sec" type="button" id="rMas" hidden>Ver más reseñas</button>
+        <button class="btn pri" type="button" id="rAbrir">Escribir una reseña</button>
+      </div>
+      <form class="form box rform" id="rForm" novalidate hidden>
+        <h3>Tu reseña</h3>
+        <label>Código de tu pedido
+          <input id="rCod" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LKZ-ABC23" aria-describedby="rCodH">
+          <span class="opt" id="rCodH">Está en el mensaje de WhatsApp de tu pedido. No se publica. ¿No lo tienes? Pídemelo por WhatsApp.</span>
+        </label>
+        <fieldset class="rest"><legend>¿Cuántas estrellas le das?</legend>
+          <label><input type="radio" name="rEst" id="rE1" value="1" aria-label="1 estrella"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rEst" id="rE2" value="2" aria-label="2 estrellas"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rEst" id="rE3" value="3" aria-label="3 estrellas"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rEst" id="rE4" value="4" aria-label="4 estrellas"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rEst" id="rE5" value="5" aria-label="5 estrellas"><span aria-hidden="true">★</span></label>
+        </fieldset>
+        <label><span>¿Qué compraste? <span class="opt">(opcional)</span></span><input id="rProd" maxlength="60" placeholder="Ej.: llavero de tiburón"></label>
+        <label>¿Qué tal la pieza y el trato?
+          <textarea id="rTxt" maxlength="800"></textarea>
+        </label>
+        <label><span>Foto de tu pieza <span class="opt">(opcional)</span></span><input type="file" id="rFoto" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="rprev" id="rPrev" hidden><img id="rPrevImg" alt="Tu foto"><button class="chip" type="button" id="rQuita">Quitar foto</button></div>
+        <fieldset class="rquien"><legend>¿Cómo quieres que salga?</legend>
+          <label class="chk"><input type="radio" name="rQuien" id="rConNom" checked> <span>Con mi nombre</span></label>
+          <label class="chk"><input type="radio" name="rQuien" id="rAnon"> <span>Anónima: nadie verá tu nombre en la web. Yo sí sabré de qué pedido es, por el código.</span></label>
+        </fieldset>
+        <label id="rNomBox">Nombre que se verá<input id="rNom" maxlength="40" autocomplete="given-name" placeholder="Ej.: Laura"></label>
+        <label class="sr" aria-hidden="true">No rellenes esto<input id="rWeb" tabindex="-1" autocomplete="off"></label>
+        <label class="chk"><input type="checkbox" id="rOk"> <span>Acepto que se publique mi reseña y la foto, si la pongo, y he leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+        <p class="err" id="rErr" role="alert"></p>
+        <button class="btn pri" type="submit" id="rEnv">Enviar reseña</button>
+      </form>
+      <div class="box rform" id="rGracias" tabindex="-1" hidden><h3>¡Gracias!</h3><p class="muted mt10">Ya tengo tu reseña. La reviso y sale publicada en cuanto le dé el visto bueno.</p></div>
+    </div>
+  </section>
+
   <!-- CÓMO COMPRAR -->
   <section class="blk" id="como">
     <div class="wrap">
@@ -207,7 +255,7 @@
       <div><h3>Sígueme</h3><span id="redes"></span></div>
       <div><h3>Legal</h3><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones de venta y envío</a></div>
     </div>
-    <p class="legal-copy">© <span id="yr"></span> Linkazo Lab. Esta web no usa cookies ni guarda tus datos: tu pedido solo se guarda en tu propio navegador hasta que lo envías.</p>
+    <p class="legal-copy">© <span id="yr"></span> Linkazo Lab. Esta web no usa cookies. Tu pedido solo se guarda en tu propio navegador hasta que lo envías.</p>
   </div>
 </footer>
 
@@ -260,9 +308,10 @@
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="js/config.js?v=20261211d"></script>
+<script src="js/config.js?v=20261223a"></script>
 <script src="js/catalogo.js?v=20261207k"></script>
 <script src="js/coches.js?v=20261223a"></script>
 <script src="js/app.js?v=20261223b"></script>
+<script src="js/resenas.js?v=20261223a"></script>
 </body>
 </html>
