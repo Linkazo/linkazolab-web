@@ -284,3 +284,31 @@ footer a.inl{display:inline;padding:0}
 .pueblo .swbox{font-size:14.5px;color:#dde4ee}
 .pueblo .paleta li{width:86px;font-size:14px}
 .pueblo .paleta .dot.big{width:44px;height:44px}
+
+/* ---------- Reseñas ---------- */
+.stars{color:#4a5675;letter-spacing:.08em;font-size:18px;line-height:1;white-space:nowrap}
+.stars .on{color:var(--amber)}
+.restado{margin-bottom:18px;color:var(--muted)}
+.resenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;align-items:start}
+.resena{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;min-width:0}
+.resena .rh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.resena .rph{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#1b2031}
+.resena .rph img{width:100%;height:100%;object-fit:cover}
+.resena .rt{white-space:pre-line;overflow-wrap:anywhere}
+.resena .rn{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.resena .rr{border-top:1px solid var(--line);padding-top:10px;font-size:14px;overflow-wrap:anywhere}
+.resena .rr b{color:var(--green)}
+.resena .rr p{color:var(--muted);margin-top:4px;white-space:pre-line}
+.rbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.rform{max-width:640px;margin-top:22px}
+.rform fieldset{border:0;padding:0;margin:0;min-width:0}
+.rform legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.rest label{display:inline-block;position:relative;cursor:pointer;font-size:38px;line-height:1;padding:3px 5px;color:#4a5675;border-radius:8px}
+.rest label.on{color:var(--amber)}
+.rest input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.rest label:has(input:focus-visible){outline:2px solid var(--cyan)}
+.rquien .chk+.chk{margin-top:8px}
+.rform input[type=radio],.rform input[type=checkbox]{flex:none}
+.rprev{display:flex;align-items:center;gap:14px}
+.rprev img{width:120px;height:90px;object-fit:cover;border-radius:8px}
+@media (max-width:480px){.resenas{grid-template-columns:1fr}}
