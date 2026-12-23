@@ -6,6 +6,12 @@
   var $ = function (id) { return document.getElementById(id); };
   var eur = function (n) { return n.toFixed(2).replace(".", ",") + " €"; };
   var byId = {}; CAT.forEach(function (p) { byId[p.id] = p; });
+  /* Maquetas de coches (js/coches.js). Solo las que están en venta entran en el pedido. */
+  var COCHES = window.LKZ_COCHES || [], cocheById = {};
+  COCHES.forEach(function (c) {
+    c.img = c.fotos.length ? c.fotos[0][0] : ""; cocheById[c.id] = c;
+    if (c.estado === "venta" && c.p > 0) byId[c.id] = { id: c.id, n: "Maqueta " + c.n, p: c.p, img: c.img, cols: c.cols, d: c.d };
+  });
 
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -185,6 +191,38 @@
     });
   }
 
+  /* ---------- Maquetas de coches (js/coches.js) ---------- */
+  function cochePrecio(c) {
+    var d = el("div", { class: "price", text: c.p > 0 ? eur(c.p) : "Precio por decidir" });
+    if (!(c.p > 0)) d.className += " sin";
+    else if (!byId[c.id]) d.appendChild(el("small", { text: "precio previsto" }));
+    return d;
+  }
+  function cocheDatos(c) { return el("ul", { class: "datos" }, (c.datos || []).map(function (t) { return el("li", { text: t }); })); }
+  function cocheAviso(c, cls) {
+    return el("a", { class: cls, target: "_blank", rel: "noopener", text: "Avísame", "aria-label": "Avísame por WhatsApp cuando salga la maqueta " + c.n,
+      href: wa(HOLA + " Avísame cuando esté lista la maqueta de coche «" + c.n + "», por favor.") });
+  }
+  if ($("cochesGrid")) COCHES.forEach(function (c) {
+    var venta = byId[c.id], f0 = c.fotos[0];
+    function foto(f) { return el("img", { src: "img/" + f[0] + ".jpg", alt: "Maqueta " + c.n + ": " + f[1], loading: "lazy", "data-coche": c.id, "data-cap": f[1], "data-real": f[2] ? "1" : "" }); }
+    var ph = el("div", { class: "ph" }, [f0 ? foto(f0) : el("img", { class: "nozoom", src: "img/coche_pronto.svg", alt: "Dibujo de un coche: maqueta en diseño", loading: "lazy" })]);
+    ph.appendChild(f0 ? el("span", { class: "tag " + (f0[2] ? "real" : "render"), text: f0[2] ? "Foto real" : "Diseño" }) : el("span", { class: "tag render", text: "En diseño" }));
+    if (!venta) ph.appendChild(el("span", { class: "tag top pronto", text: "Próximamente" }));
+    var mini = c.fotos.length > 1 ? el("div", { class: "mini" }, c.fotos.slice(1).map(function (f) {
+      return el("button", { type: "button", "aria-label": "Ampliar: " + c.n + ", " + f[1] }, [foto(f)]);
+    })) : null;
+    var o = venta ? optsFor(venta, "") : null, act;
+    if (venta) {
+      cardOpts[c.id] = o;
+      act = el("button", { class: "add", type: "button", text: "Añadir", "aria-label": "Añadir la maqueta " + c.n + " al pedido" });
+      act.addEventListener("click", function () { o.add(); });
+    } else act = cocheAviso(c, "add avisa");
+    $("cochesGrid").appendChild(el("article", { class: "card coche", "data-zoom": "" }, [ph, mini, el("div", { class: "bd" }, [
+      el("h3", { text: c.n }), el("p", { text: c.d }), cocheDatos(c), o && o.node, el("div", { class: "row" }, [cochePrecio(c), act])
+    ])]));
+  });
+
   /* ---------- Carrito (solo en este navegador) ---------- */
   var KEY = window.LKZ_KEY || "lkz_pedido_v1", cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function (l) { return byId[l.id] && l.q > 0 && l.q < 1000; }); } catch (e) { cart = []; }
@@ -333,7 +371,7 @@
      Zoom: rueda del ratón, doble clic / doble toque, pellizcar, botones + y −. Arrastrar para moverse. */
   var lb = $("lb"), st = $("lbst"), lbimg = $("lbimg"), info = $("lbinfo"), set = [], cur = 0;
   var S = 1, TX = 0, TY = 0, MAXS = 5, ptrs = {}, gesture = null, lastTap = 0, opener = null;
-  function zoomable(img) { return img && img.tagName === "IMG" && (img.classList.contains("zoom") || img.closest("[data-zoom]")); }
+  function zoomable(img) { return img && img.tagName === "IMG" && !img.classList.contains("nozoom") && (img.classList.contains("zoom") || img.closest("[data-zoom]")); }
   function apply() {
     lbimg.style.transform = "translate(" + TX + "px," + TY + "px) scale(" + S + ")";
     lb.classList.toggle("zoomed", S > 1.01);
@@ -368,10 +406,31 @@
     b.addEventListener("click", function () { close(true); openCart(); });
     return b;
   }
+  function addBlock(p) { // opciones + «Añadir al pedido» + «Ver mi pedido»
+    var lo = optsFor(p, "lb", cardOpts[p.id]);
+    info.appendChild(lo.node);
+    var add = el("button", { class: "add", type: "button", text: "Añadir al pedido" });
+    var acts = el("div", { class: "acts" }, [add, viewCartBtn()]);
+    add.addEventListener("click", function () {
+      if (!lo.add()) return;
+      acts.replaceChild(viewCartBtn(), acts.lastChild);
+    });
+    info.appendChild(acts);
+  }
   function drawInfo(e) {
     info.textContent = "";
-    lb.classList.toggle("noinfo", !e.pid && e.wi == null && !e.ht);
-    if (e.pid) {
+    lb.classList.toggle("noinfo", !e.pid && !e.coche && e.wi == null && !e.ht);
+    if (e.coche) {
+      var c = cocheById[e.coche], v = byId[c.id];
+      info.appendChild(el("span", { class: "tagl " + (e.real ? "real" : "render"), text: e.real ? "Foto real" : "Diseño" }));
+      info.appendChild(el("h3", { text: c.n }));
+      if (e.cap) info.appendChild(el("p", { class: "cap", text: e.cap }));
+      info.appendChild(cochePrecio(c));
+      info.appendChild(el("p", { text: c.d }));
+      info.appendChild(cocheDatos(c));
+      if (v) addBlock(v);
+      else info.appendChild(el("div", { class: "acts" }, [cocheAviso(c, "add avisa")]));
+    } else if (e.pid) {
       var p = byId[e.pid];
       info.appendChild(el("span", { class: "tagl " + (p.real ? "real" : "render"), text: p.real ? "Foto real" : "Diseño" }));
       info.appendChild(el("h3", { text: p.n }));
@@ -380,15 +439,7 @@
       info.appendChild(price);
       if (p.m) info.appendChild(el("p", { class: "cap", text: p.m }));
       info.appendChild(el("p", { text: p.d }));
-      var lo = optsFor(p, "lb", cardOpts[p.id]);
-      info.appendChild(lo.node);
-      var add = el("button", { class: "add", type: "button", text: "Añadir al pedido" });
-      var acts = el("div", { class: "acts" }, [add, viewCartBtn()]);
-      add.addEventListener("click", function () {
-        if (!lo.add()) return;
-        acts.replaceChild(viewCartBtn(), acts.lastChild);
-      });
-      info.appendChild(acts);
+      addBlock(p);
     } else if (e.wi != null) {
       var w = WORKS[e.wi];
       info.appendChild(el("span", { class: "tagl " + w.k, text: w.k === "real" ? "Foto real" : "Diseño" }));
@@ -422,7 +473,7 @@
     var group = img.closest("[data-zoom]");
     var imgs = group ? Array.prototype.filter.call(group.querySelectorAll("img"), zoomable) : [img];
     set = imgs.map(function (m) {
-      return { src: m.currentSrc || m.src, alt: m.alt, pid: m.getAttribute("data-pid"),
+      return { src: m.currentSrc || m.src, alt: m.alt, pid: m.getAttribute("data-pid"), coche: m.getAttribute("data-coche"), real: !!m.getAttribute("data-real"),
         wi: m.hasAttribute("data-wi") ? +m.getAttribute("data-wi") : null, cap: m.getAttribute("data-cap"),
         ht: m.getAttribute("data-info-t"), hd: m.getAttribute("data-info-d") };
     });

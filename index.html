@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://linkazo.github.io/linkazolab-web/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/estilos.css?v=20261223a">
+<link rel="stylesheet" href="css/estilos.css?v=20261223b">
 </head>
 <body>
 <a class="sr" href="#idea">Saltar a «Tu idea»</a>
@@ -30,6 +30,7 @@
     <nav class="menu" aria-label="Secciones">
       <a href="#idea">Tu idea</a>
       <a href="#trabajos">Ejemplos</a>
+      <a href="#maquetas">Maquetas</a>
       <a href="#tienda">Tienda</a>
       <a href="#resenas" data-resenas hidden>Reseñas</a>
       <a href="#como">Cómo comprar</a>
@@ -119,6 +120,19 @@
         <p>Piezas que ya he hecho, para que veas el acabado de cerca. Toca una foto para verla en grande y hacer zoom. ¿Quieres algo así o parecido? Te lo hago por encargo.</p>
       </div>
       <div class="works" id="works" data-zoom></div>
+    </div>
+  </section>
+
+  <!-- MAQUETAS DE COCHES (se rellenan desde js/coches.js) -->
+  <section class="blk" id="maquetas">
+    <div class="wrap">
+      <div class="blk-h">
+        <span class="kicker">Para montar</span>
+        <h2>Maquetas de coches</h2>
+        <p>Coches en piezas para que los montes tú, sin pegamento. Iré subiendo modelos nuevos: si te gusta uno que aún no está listo, pulsa «Avísame» y te escribo cuando salga.</p>
+      </div>
+      <div class="coches" id="cochesGrid"></div>
+      <p class="note">Son maquetas con piezas pequeñas, no un juguete: no aptas para menores de 3 años. Las imágenes marcadas como «Diseño» son del modelo antes de imprimir.</p>
     </div>
   </section>
 
@@ -295,7 +309,8 @@
 
 <script src="js/config.js?v=20261223a"></script>
 <script src="js/catalogo.js?v=20261207k"></script>
-<script src="js/app.js?v=20261211d"></script>
+<script src="js/coches.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223b"></script>
 <script src="js/resenas.js?v=20261223a"></script>
 </body>
 </html>
