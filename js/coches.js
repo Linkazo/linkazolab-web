@@ -42,10 +42,16 @@ window.LKZ_COCHES = [
     ]
   },
   {
-    id: "boe_kit", n: "Böe", estado: "pronto", p: null,
-    d: "Un compacto deportivo de los setenta, pequeño y con mucho carácter. Lo estoy diseñando ahora mismo: en cuanto esté terminado verás aquí las imágenes y el precio.",
-    datos: ["Escala 1:24", "Sin pegamento"],
+    id: "boe_kit", n: "Böe", estado: "pronto", p: 12,
+    d: "Compacto deportivo de los ochenta, pequeño y con mucho carácter, diseñado desde cero por mí. Se abren las puertas, el capó y el portón, giran las ruedas y dentro lleva motor, salpicadero, volante y asientos de rayas. Cada bolsa va en su color: solo hay que pintar los intermitentes y el filete rojo de la parrilla.",
+    datos: ["101 piezas", "Escala 1:24", "15,9 × 6,8 × 5,9 cm", "Sin pegamento", "Guía de montaje"],
     cols: false,
-    fotos: []
+    fotos: [
+      ["coche_boe_1", "Delantera", false],
+      ["coche_boe_2", "Con todo abierto", false],
+      ["coche_boe_3", "Trasera", false],
+      ["coche_boe_4", "Por detrás, con todo abierto", false],
+      ["coche_boe_5", "El motor, con el capó abierto", false]
+    ]
   }
 ];
