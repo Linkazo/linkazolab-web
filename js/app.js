@@ -349,6 +349,8 @@
       f: [["dragon_jade_1", "De frente"], ["dragon_jade_2", "Perfil izquierdo"], ["dragon_jade_3", "Perfil derecho"], ["dragon_jade_4", "Por detrás"]] },
     { t: "Buda DJ", k: "real", d: "Un buda meditando con cascos, tocando un tocadiscos y una mesa de mezclas, sentado sobre una flor de loto. Un regalo para alguien a quien le gustan los budas y mezclar música. Impreso en una sola pieza en gris mate, con todo el detalle del pelo, el collar y los bordados de la túnica. ¿Quieres un regalo que junte lo que más le gusta a alguien? Cuéntame tu idea.",
       f: [["buda_dj_1", "De frente"], ["buda_dj_2", "Perfil izquierdo"], ["buda_dj_3", "Perfil derecho"], ["buda_dj_4", "Por detrás"]] },
+    { t: "Cuadro en relieve de un luchador", k: "real", d: "Un cuadro en relieve en dos colores: el fondo en negro y el dibujo en blanco, con varias alturas que le dan profundidad, como un grabado. Lo hice de regalo para un gran fan de este deporte. Puedo hacer uno igual con tu ídolo, tu equipo o la foto que quieras.",
+      f: [["relieve_luchador_1", "El cuadro entero"], ["relieve_luchador_2", "Detalle del relieve"]] },
     { t: "Maletín de herramientas", k: "real", d: "250 × 180 × 150 mm, impreso entero y sin tornillos, con asa, compartimentos y tapa con logo. Si necesitas una caja u organizador a medida, te lo diseñamos.",
       f: [["01_maletin_frontal", "Frontal"], ["maletin_abierto", "Abierto con las herramientas"], ["02_maletin_interior", "Interior"], ["03_maletin_tapa_logo", "Tapa con logo"]] },
     { t: "Reloj de incienso barco-dragón", k: "real", d: "Inspirado en los relojes de incienso japoneses: el barco marca el tiempo mientras se consume la varilla. Una pieza decorativa diferente.",
