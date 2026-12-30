@@ -2,7 +2,7 @@
    PÁGINA DEL PUEBLO · Puebla de San Miguel
    Usa el mismo diseño y la misma tienda que la web de Linkazo Lab, con su propio
    catálogo. Para cambiar un precio, cambia el número de "p".
-   Precios subidos por Oscar el 19/12/2026 (antes 05/12/2026) (todos cubren el coste de plástico, máquina y extras).
+   Precios subidos por Oscar el 30/12/2026 (antes 19/12/2026) (todos cubren el coste de plástico, máquina y extras).
    m: medida · v: [etiqueta, opciones de diseño] · nombre: texto que pide si falta
    ============================================================ */
 (function () {
